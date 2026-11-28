@@ -234,7 +234,7 @@
   }
   function render(focus=false) {
     let [route, missionId]=location.hash.replace(/^#/,"").split("/");
-    if(route==="main") { main.focus(); return; }
+    if(route==="main") return go("#acasa");
     route=route||"acasa";
     if((route==="joc"||route==="bilant")&&(!state.core.started||!state.planReady)) return go("#plan");
     if(route==="joc"&&state.core.stage===M.EVENTS.length) return go("#bilant");
