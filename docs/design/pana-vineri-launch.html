@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Până vineri · Material de lansare</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #dedfd5; font-family: Arial, sans-serif; color: #172a26; }
+    .page { width: 1080px; height: 1350px; overflow: hidden; background: #f7f5ed; position: relative; padding: 72px; }
+    .top { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #c9d0c5; padding-bottom: 28px; }
+    .brand { font-size: 29px; font-weight: 800; letter-spacing: -1px; }
+    .brand span { color: #c34d29; }
+    .project { font-size: 17px; letter-spacing: 3px; font-weight: 700; }
+    .kicker { margin-top: 48px; font: 700 17px monospace; letter-spacing: 1px; color: #245d48; }
+    h1 { margin: 28px 0 22px; font-size: 114px; line-height: .97; letter-spacing: -7px; font-weight: 800; }
+    h1 em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -6px; color: #245d48; }
+    .subtitle { font-size: 30px; line-height: 1.3; margin: 30px 0 0; }
+    .visual { margin-top: 45px; height: 495px; border-radius: 34px; background: #dce9de; position: relative; }
+    .disc { position: absolute; width: 270px; height: 270px; left: 64px; top: 103px; border-radius: 50%; border: 2px solid #a9c0ad; }
+    .disc.small { width: 190px; height: 190px; left: 105px; top: 143px; }
+    .badge { position: absolute; top: 56px; left: 55px; background: #f07847; border-radius: 50%; width: 143px; height: 143px; display: flex; align-items: center; justify-content: center; transform: rotate(-10deg); font: 700 22px/1.15 Arial, sans-serif; text-align: center; }
+    .ticket { position: absolute; top: 37px; right: 58px; width: 432px; height: 406px; padding: 37px 34px; background: #fffdf6; box-shadow: 10px 16px 0 #bdd0bf; transform: rotate(4deg); }
+    .ticket-header { display: flex; justify-content: space-between; font: 700 13px monospace; padding-bottom: 20px; border-bottom: 1px dashed #a7b4a6; letter-spacing: 1px; }
+    .ticket-title { margin: 26px 0 18px; font-size: 31px; font-weight: 800; letter-spacing: -1px; }
+    .line { display: flex; justify-content: space-between; font-size: 16px; margin: 14px 0; }
+    .line strong { font-family: monospace; }
+    .total { margin-top: 24px; padding-top: 20px; border-top: 1px dashed #a7b4a6; display: flex; align-items: baseline; gap: 12px; }
+    .total strong { font: 700 66px monospace; letter-spacing: -5px; }
+    .total span { font-size: 22px; }
+    .note { margin-top: 10px; font: 13px monospace; color: #5f7468; }
+    .receipt-bottom { position: absolute; left: 0; bottom: -12px; width: 100%; height: 14px; background: linear-gradient(135deg,#fffdf6 50%,transparent 51%) 0 0/20px 16px,linear-gradient(225deg,#fffdf6 50%,transparent 51%) 0 0/20px 16px; }
+    .steps { position: absolute; left: 50px; bottom: 59px; width: 200px; font: 700 17px/1.6 monospace; color: #245d48; }
+    .cta { margin-top: 40px; display: flex; align-items: center; justify-content: space-between; }
+    .cta strong { font-size: 33px; letter-spacing: -1px; }
+    .arrow { background: #245d48; color: #f7f5ed; width: 72px; height: 72px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 37px; }
+    .legal { margin-top: 23px; color: #566b5f; font-size: 17px; }
+  </style>
+</head>
+<body>
+  <main class="page" data-document-role="page" data-label="Până vineri · Lansare">
+    <header class="top"><div class="brand">până vineri<span>.</span></div><div class="project">BANOMETRIE</div></header>
+    <div class="kicker">UN JOC DESPRE ALEGERILE TALE</div>
+    <h1>Îți ajung<br><em>până vineri?</em></h1>
+    <p class="subtitle">12 zile. 270 lei. <strong>Tu decizi.</strong></p>
+    <section class="visual" aria-label="Bugetul de pornire">
+      <div class="disc"></div><div class="disc small"></div>
+      <div class="badge">3 alegeri.<br>Un buget.</div>
+      <div class="steps">JOACĂ.<br>ALEGE.<br>DESCOPERĂ.</div>
+      <article class="ticket">
+        <div class="ticket-header"><span>BON DE PORNIRE</span><span>01 / 12</span></div>
+        <div class="ticket-title">Banii de azi</div>
+        <div class="line"><span>La început</span><strong>270 lei</strong></div>
+        <div class="line"><span>Pentru necesități</span><strong>−70 lei</strong></div>
+        <div class="total"><strong>200</strong><span>lei flexibili</span></div>
+        <p class="note">Bani fictivi. Alegeri care te pun pe gânduri.</p>
+        <div class="receipt-bottom"></div>
+      </article>
+    </section>
+    <div class="cta"><strong>Descoperă unde te duc alegerile.</strong><span class="arrow" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 19 19 5M5 5h14v14" stroke="#f7f5ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <p class="legal">Simulare cu bani fictivi · Gratuit · Fără cont</p>
+  </main>
+</body>
+</html>
