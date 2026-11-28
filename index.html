@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7f5ed" />
+    <meta name="theme-color" content="#eaf2fb" />
     <meta
       name="description"
       content="12 zile, 270 de lei fictivi și alegeri care contează. Descoperă Până vineri: simulatorul financiar interactiv Banometrie, gratuit și fără cont."
@@ -19,6 +19,7 @@
     />
     <link rel="stylesheet" href="assets/base.css" />
     <link rel="stylesheet" href="assets/theme.css" />
+    <link rel="stylesheet" href="assets/redesign.css" />
   </head>
   <body>
     <a class="skip-link" href="#acasa" id="skip-content">Sari la conținut</a>
@@ -130,66 +131,18 @@
               class="hero-art"
               aria-label="Bugetul de pornire: 270 lei, 70 lei protejați, 200 lei flexibili pentru 12 zile"
             >
-              <div class="art-grid" aria-hidden="true"></div>
-              <div class="art-caption" aria-hidden="true">
-                <span class="status-dot"></span> PORTOFELUL TĂU, ZIUA 01
+              <div class="calendar-card" aria-hidden="true">
+                <div class="calendar-head"><span>Săptămâna ta simulată</span><strong>12 zile</strong></div>
+                <div class="calendar-days"><span>Lu</span><span>Ma</span><span>Mi</span><span>Jo</span><span>Vi</span><span>Sâ</span></div>
+                <div class="calendar-grid">
+                  <span class="today">1<i>Concert</i></span><span>2</span><span>3</span><span class="decision">4<i>Abonament</i></span><span>5</span><span>6</span>
+                  <span>7</span><span class="decision">8<i>Surpriză</i></span><span>9</span><span>10</span><span>11</span><span class="friday">12<i>Vineri</i></span>
+                </div>
+                <div class="needs-band"><svg class="icon"><use href="#i-shield" /></svg><span>70 lei pentru necesități rămân separați</span></div>
               </div>
-              <div class="day-sticker" aria-hidden="true">
-                <strong>12</strong><span>zile.<br />tu decizi.</span>
-              </div>
-              <div class="budget-slip">
-                <div class="slip-top">
-                  <span class="slip-brand"
-                    ><svg class="icon"><use href="#i-receipt" /></svg> până
-                    vineri</span
-                  ><span>NR. 001</span>
-                </div>
-                <p class="slip-overline">TOTUL ÎNCEPE CU</p>
-                <div class="slip-amount">
-                  270<span>lei</span
-                  ><svg class="icon"><use href="#i-spark" /></svg>
-                </div>
-                <div class="slip-divider"></div>
-                <div class="slip-line">
-                  <span>Drum & mâncare</span><strong>−70 lei</strong>
-                </div>
-                <div class="protected-label">
-                  <svg class="icon"><use href="#i-shield" /></svg> Puși deoparte
-                  pentru necesități
-                </div>
-                <div class="slip-balance">
-                  <span>AI LIBERTATE SĂ ALEGI CU</span>
-                  <div>
-                    <strong>200</strong><b>lei</b
-                    ><span class="balance-arrow"
-                      ><svg class="icon arrow-diagonal" aria-hidden="true">
-                        <use href="#i-arrow" /></svg
-                    ></span>
-                  </div>
-                </div>
-                <div class="slip-footer">
-                  <span>BANI FICTIVI. ALEGERI REALE.</span>
-                  <div class="barcode" aria-hidden="true"></div>
-                </div>
-              </div>
-              <div class="protected-card" aria-hidden="true">
-                <span class="protected-icon"
-                  ><svg class="icon"><use href="#i-shield" /></svg
-                ></span>
-                <div>
-                  <span>Planul începe cu grijă.</span
-                  ><strong>70 lei protejați</strong>
-                </div>
-                <svg class="icon"><use href="#i-check" /></svg>
-              </div>
-              <div class="route-note" aria-hidden="true">
-                <span>LUNI</span><i></i><i></i><i></i><i></i><i></i><i></i
-                ><i></i><i></i><i></i><i></i
-                ><span
-                  >VINERI
-                  <svg class="icon arrow-diagonal" aria-hidden="true">
-                    <use href="#i-arrow" /></svg
-                ></span>
+              <div class="budget-panel" aria-hidden="true">
+                <span>Buget de pornire</span><strong>270 <small>lei</small></strong>
+                <div><span>Flexibil pentru alegeri</span><b>200 lei</b></div>
               </div>
             </div>
           </div>
