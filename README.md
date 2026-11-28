@@ -1,98 +1,73 @@
 # Până vineri
 
-**Banii tăi. Alegerile tale.** Un simulator interactiv de educație financiară în limba română, creat pentru adolescenți și proiectul Banometrie.
+**12 zile. Tu faci planul.** O experiență de educație financiară în limba română, realizată pentru proiectul Banometrie 2026.
 
-12 zile simulate, 270 lei fictivi, trei momente de decizie. Cei 70 lei pentru drum și mâncare rămân alocați separat; alegerile schimbă doar cei 200 lei flexibili. Reperul de 50 lei este didactic, nu o recomandare financiară universală.
+Aplicație publică: https://banometrie.howeconomicsworks.com/
 
-![Pagina de pornire, redesign final](docs/previews/final-reference-1440.png)
+## Experiența
 
-## Ce include upgrade-ul
+- **Plan personal:** prioritate și rezervă dorită între 0 și 100 lei.
+- **Simulare:** 270 lei fictivi, dintre care 70 lei alocați necesităților și 200 lei flexibili. Trei decizii: concert (90 lei), abonament (39 lei), încărcător (65 lei sau împrumut).
+- **Consecințe explicate:** selecția previzualizează efectul; numai confirmarea înregistrează costul. Fiecare alegere are un beneficiu și un compromis.
+- **Bilanț:** jurnal, grafic, tabel cu toate cele opt trasee și comparație care schimbă o singură alegere, păstrând traseul original.
+- **Transfer:** cinci întrebări pe un caz fictiv separat, cu feedback și două adaptări financiare acceptabile.
+- **Șase misiuni / trei capitole:** nevoi și dorințe, preț în ore, abonamente, cost total, facturi și neprevăzut. 18 exerciții, explicații, reluare fără penalizări și pașaport de practică tipăribil.
+- **Laborator:** buget, necesități, rezervă și interval ajustabile; izolat de simulare.
+- **Ghid pentru profesori:** atelier propus de 45 minute, extensii opționale, limite și evaluare.
 
-- **O identitate vizuală nouă:** suprafață albă caldă, bleumarin și auriu, cronologie de 12 zile, bugetul protejat separat, tipografie locală Manrope și semnătura Colegiului Național „Ștefan cel Mare”; adaptare pentru desktop, tabletă și telefon.
-- **Alegeri cu previzualizare:** selectezi o opțiune și vezi costul, suma rămasă și media orientativă pe zi. Banii se debitează numai la confirmare.
-- **Traseu vizibil:** cronologia celor 12 zile, bonul actualizat, feedback după fiecare decizie și reluarea exactă a progresului.
-- **Bilanț și alternative:** combini liber opțiunile celor trei decizii, compari toate cele opt trasee, urmărești graficul și poți deschide valorile pe zile într-un tabel. Traseul original rămâne păstrat.
-- **Laborator de buget:** patru slidere, trei exemple și alocare vizuală. Calculul este `(buget − necesități − rezervă) / zile`; laboratorul nu modifică jocul.
-- **Poveste animată de 12 secunde:** compoziție Remotion cu Player real, încărcat local numai la deschidere. Controale în română, pauză, reluare, navigare cu tastatura și cadru static pentru mișcare redusă.
-- **Reflecție și export:** regula personală se salvează local; exportul anonim conține calculele și alegerile, fără textul liber.
-- **Compatibilitate:** salvările vechi v2 sunt migrate; când browserul blochează salvarea, jocul continuă și afișează un mesaj clar.
+Rezerva este un obiectiv în interiorul celor 200 lei, nu bani suplimentari. Soldul maxim nu este un clasament al alegerilor. Misiunile publice nu expun variantele T0, T1 și T30 ale evaluării.
 
-## Rulare locală
+## Date și funcționare
 
-Aplicația este statică. Nu are nevoie de instalare, build, backend, chei API sau cont.
+Fără cont, backend, analytics sau trimiterea răspunsurilor către un server. Starea se salvează în localStorage, în browserul curent. Reflecția liberă nu apare în export. Ghidul include un control pentru ștergerea întregului progres local; reluarea simulării păstrează misiunile.
 
-```sh
-python -m http.server 8000
-```
+Fonturile și toate resursele aplicației sunt locale. Funcțiile esențiale folosesc HTML, CSS și JavaScript standard. Stilul vizual continuă identitatea proiectului: hârtie caldă, bleumarin, portocaliu, calendar și bonul deciziilor. Exemplele oferite de utilizator au orientat harta de progres și tonul accesibil: https://banometrie.vercel.app/ și https://banut-nine.vercel.app/.
 
-Deschide [localhost:8000](http://localhost:8000).
+## Rulare
 
-Nu există analytics sau transmiterea stării jocului către un server. Fonturile, ilustrațiile și animația sunt servite din același proiect. Pentru un dispozitiv folosit la clasă, butonul de încheiere șterge sesiunea înaintea următorului elev.
+Aplicația este statică, fără build obligatoriu:
 
-## Structură
+~~~sh
+python3 -m http.server 8000
+~~~
 
-| Fișier / director                     | Rol                                                               |
-| ------------------------------------- | ----------------------------------------------------------------- |
-| `index.html`                          | Pagina de pornire, laboratorul, shell-ul jocului și dialogurile   |
-| `assets/simulation.js`                | Modelul financiar pur, validarea stării și exportul               |
-| `assets/game.js`                      | Decizii, confirmare, progres, bilanț, comparații și reflecție     |
-| `assets/lab.js`                       | Laboratorul, previzualizările și încărcarea opțională a animației |
-| `assets/base.css`, `assets/theme.css` | Componente comune, joc și identitate vizuală responsive           |
-| `assets/fonts/`                       | Fonturi locale și licența SIL OFL pentru DM Sans                  |
-| `assets/motion-preview.js`            | Bundle-ul Remotion gata pentru publicare                          |
-| `motion/`                             | Sursa TypeScript/React, lockfile și build-ul animației            |
-| `tests/`                              | Testele modelului și verificările Playwright                      |
-| `docs/`                               | Design, materialul Canva, capturi și verificări                   |
+Deschide http://localhost:8000/.
 
-## Teste
+## Structură activă
 
-Testele modelului nu necesită dependențe:
+| Fișier | Rol |
+| --- | --- |
+| index.html | Structura comună, navigare și dialog |
+| assets/simulation.js | Economia scenariului și validarea progresului |
+| assets/experience-model.js | Plan, comparație și corectarea transferului |
+| assets/experience.js | Planul, simularea, bilanțul, laboratorul și ghidul |
+| assets/experience.css | Identitatea vizuală și adaptarea la ecrane |
+| assets/missions-model.js | Cele șase misiuni și validarea răspunsurilor |
+| assets/missions-ui.js | Hartă, exerciții și pașaport |
+| assets/missions.css | Stilurile misiunilor |
+| tests/ | Teste ale modelelor și scenariu de verificare în browser |
 
-```sh
-node --test tests/simulation.test.cjs
-```
+Fișierele game.js, lab.js, navigation.js, stilurile anterioare și sursele Remotion rămân în istoricul proiectului/directoarele sale, dar noul index nu le încarcă. Capturile din docs/previews anterioare acestei revizii descriu versiunea anterioară.
 
-Pentru testele complete în browser, instalează dependențele izolate din `tests/`:
+## Verificare
 
-```sh
-cd tests
-npm ci
-npx playwright install chromium
-npm test
-```
+~~~sh
+npm run test:model --prefix tests
+~~~
 
-Testele pornesc propriul server local. Dacă există deja un Chromium instalat:
+Suită independentă de browser, cu 20 de teste: toate cele opt trasee, debitare unică, restaurare, export, plan, comparație izolată, transfer și 18 întrebări ale misiunilor.
 
-```sh
-CHROMIUM_EXECUTABLE_PATH=/cale/catre/chromium npm test --prefix tests
-```
+Scenariul reproductibil pentru Chromium:
 
-Sunt verificate toate cele opt combinații financiare, confirmarea fără debitare dublă, persistența, alternativele, navigarea, exportul fără reflecție, evitarea injectării HTML, limitele laboratorului, migrarea v2, stocarea blocată și layout-ul mobil.
+~~~sh
+npm ci --prefix tests
+npx --prefix tests playwright install chromium
+npm run test:e2e --prefix tests
+~~~
 
-Vezi [verificările upgrade-ului](docs/verification.md) pentru controalele vizuale, de accesibilitate și Remotion efectuate suplimentar.
+Starea verificărilor efectiv executate este în docs/verification.md. Rularea tehnică nu reprezintă un test de utilizabilitate cu elevi și nu demonstrează impactul educațional.
 
-## Editarea animației
+## Publicare
 
-Aplicația publicată folosește bundle-ul versionat. Numai editarea animației necesită instalare și recompilare:
+Repo-ul este conectat la proiectul Vercel existent. Framework: Other; rădăcina repo-ului; fără comandă de build. Ramurile de lucru generează preview-uri, iar ramura main publică versiunea de producție.
 
-```sh
-cd motion
-npm ci
-npm run dev
-npm run typecheck
-npm run build
-```
-
-Detalii despre compoziție, API-ul Player-ului și licențe: [motion/README.md](motion/README.md).
-
-## Design și material vizual
-
-Materialul de lansare are o pagină de 1080 × 1350 px. Sursa HTML editabilă și previzualizările sunt incluse în `docs/design/`.
-
-[Documentația vizuală](docs/design-upgrade.md) descrie paleta, principiile de interfață și fișierele incluse în proiect.
-
-## Publicare pe Vercel
-
-Păstrează framework-ul **Other**, directorul rădăcină al repository-ului și comenzile de instalare/build necompletate. Fișierele statice și bundle-ul animației sunt deja pregătite.
-
-O ramură de lucru permite revizuirea upgrade-ului și un Preview Deployment. Publicarea pe ramura de producție se face prin integrarea normală Git/Vercel a proiectului.
