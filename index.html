@@ -71,7 +71,8 @@
             >până vineri<span>UN PROIECT BANOMETRIE</span></span
           ></a
         >
-        <nav class="main-nav" aria-label="Navigare principală">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+        <nav class="main-nav" id="main-nav" aria-label="Navigare principală">
           <a class="nav-link active" id="simulator-nav" href="#acasa"
             >Simulator</a
           ><a class="nav-link" id="lab-nav" href="#laborator"
@@ -94,15 +95,16 @@
           <div class="hero">
             <div class="hero-copy">
               <p class="eyebrow">
-                <span class="status-dot"></span> UN MIC JOC. O LECȚIE MARE.
+                <span class="status-dot"></span> BANOMETRIE · SUCEAVA · 2026
               </p>
               <h1 id="intro-title" tabindex="-1">
-                Banii tăi.<br />Alegerile tale.<br /><em>Până vineri.</em>
+                Până<br /><em>vineri.</em>
               </h1>
+              <p class="hero-question">Îți ajung banii?</p>
               <p class="lead">
-                Ai <strong>270 de lei</strong> și 12 zile până la următorii
-                bani. Un concert, un abonament, o surpriză.<br />Tu alegi.
-                Bugetul ține minte.
+                Un exercițiu de educație financiară pentru liceeni: ai
+                <strong>270 de lei fictivi</strong>, 12 zile și trei alegeri
+                care schimbă doar banii flexibili.
               </p>
               <div class="hero-actions">
                 <button type="button" class="start" id="start">
@@ -131,25 +133,21 @@
               class="hero-art"
               aria-label="Bugetul de pornire: 270 lei, 70 lei protejați, 200 lei flexibili pentru 12 zile"
             >
-              <div class="calendar-card" aria-hidden="true">
-                <div class="calendar-head"><span>Săptămâna ta simulată</span><strong>12 zile</strong></div>
-                <div class="calendar-days"><span>Lu</span><span>Ma</span><span>Mi</span><span>Jo</span><span>Vi</span><span>Sâ</span></div>
+              <div class="calendar-card" role="img" aria-label="270 lei total, 70 lei protejați și 200 lei flexibili. Decizii în zilele 1, 4 și 8; final în ziua 12.">
+                <div class="calendar-head"><span>12 zile simulate</span><strong>Până vineri</strong></div>
                 <div class="calendar-grid">
-                  <span class="today">1<i>Concert</i></span><span>2</span><span>3</span><span class="decision">4<i>Abonament</i></span><span>5</span><span>6</span>
-                  <span>7</span><span class="decision">8<i>Surpriză</i></span><span>9</span><span>10</span><span>11</span><span class="friday">12<i>Vineri</i></span>
+                  <span class="today">1<i>Concert</i></span><span>2</span><span>3</span><span class="decision-day">4<i>Abonament</i></span><span>5</span><span>6</span>
+                  <span>7</span><span class="decision-day">8<i>Surpriză</i></span><span>9</span><span>10</span><span>11</span><span class="friday">12<i>Vineri</i></span>
                 </div>
-                <div class="needs-band"><svg class="icon"><use href="#i-shield" /></svg><span>70 lei pentru necesități rămân separați</span></div>
+                <div class="budget-summary"><div><span>Total</span><strong>270 lei</strong></div><div><span>Protejați</span><strong>70 lei</strong></div><div><span>Flexibili</span><strong>200 lei</strong></div></div>
+                <div class="needs-band"><svg class="icon"><use href="#i-shield" /></svg><span>Necesitățile sunt deja puse deoparte</span></div>
               </div>
-              <div class="budget-panel" aria-hidden="true">
-                <span>Buget de pornire</span><strong>270 <small>lei</small></strong>
-                <div><span>Flexibil pentru alegeri</span><b>200 lei</b></div>
-              </div>
+              <a class="school-signature" href="https://cnstefancelmare.ro/" target="_blank" rel="noreferrer"><img src="assets/cnscm-logo.png" width="30" height="42" alt="Stema CNSCM" /><span>Un proiect al unei echipe de elevi de la<br /><strong>Colegiul Național „Ștefan cel Mare” · Suceava</strong></span><span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="experience-strip">
             <p>
-              <svg class="icon"><use href="#i-spark" /></svg> Viața nu vine cu
-              un buget perfect.<br /><strong>Dar poți exersa alegerile.</strong>
+              <svg class="icon"><use href="#i-spark" /></svg> Un concert. Un abonament. O surpriză.<br /><strong>Tu alegi ce contează.</strong>
             </p>
             <div><strong>12</strong><span>zile simulate</span></div>
             <div><strong>3</strong><span>momente de decizie</span></div>
@@ -159,7 +157,7 @@
             <div class="section-heading">
               <div>
                 <p class="eyebrow">ÎN URMĂTOARELE 12 ZILE</p>
-                <h2 id="scenarios-title">Planuri. Tentații. <em>Viață.</em></h2>
+                <h2 id="scenarios-title">Trei alegeri.<br /><em>Același buget.</em></h2>
               </div>
               <p>
                 Nu există o singură alegere corectă. <br />Există ce contează
@@ -193,6 +191,7 @@
                 ><span class="scenario-copy"
                   >Prietenii cumpără azi. Amintiri sau mai mult spațiu în
                   buget?</span
+                ><span class="scenario-fact">Ziua 1 · 90 lei sau 0 lei</span
                 >
               </button>
               <button
@@ -220,6 +219,7 @@
                 ><span class="scenario-copy"
                   >Pare o sumă mică. Dar unele cheltuieli au obiceiul să
                   revină.</span
+                ><span class="scenario-fact">Ziua 4 · 39 lei sau 0 lei</span
                 >
               </button>
               <button
@@ -256,6 +256,7 @@
                 ><span class="scenario-copy"
                   >Încărcătorul s-a stricat. Ce faci când bugetul are o
                   surpriză?</span
+                ><span class="scenario-fact">Ziua 8 · 65 lei sau 0 lei</span
                 >
               </button>
             </div>
@@ -417,7 +418,7 @@
               ><svg class="icon"><use href="#i-receipt" /></svg
             ></span>
             <div>
-              <h2>Mai mult decât un bon.<br />O idee pentru data viitoare.</h2>
+              <h2>Vezi ce rămâne.<br />Înțelege la ce renunți.</h2>
               <p>
                 La final, compari traseele și îți scrii propria regulă. <br />Fără
                 note. Fără judecată. Doar un pic mai multă claritate.
@@ -617,5 +618,6 @@
     <script src="assets/simulation.js" defer></script>
     <script src="assets/game.js" defer></script>
     <script src="assets/lab.js" defer></script>
+    <script src="assets/navigation.js" defer></script>
   </body>
 </html>

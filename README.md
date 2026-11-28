@@ -4,11 +4,11 @@
 
 12 zile simulate, 270 lei fictivi, trei momente de decizie. Cei 70 lei pentru drum și mâncare rămân alocați separat; alegerile schimbă doar cei 200 lei flexibili. Reperul de 50 lei este didactic, nu o recomandare financiară universală.
 
-![Pagina de pornire](docs/previews/home-desktop.png)
+![Pagina de pornire, redesign final](docs/previews/final-reference-1440.png)
 
 ## Ce include upgrade-ul
 
-- **O identitate vizuală nouă:** crem, verde, coral, tipografie locală DM Sans, bonuri și ilustrații vectoriale; adaptare pentru desktop, tabletă și telefon.
+- **O identitate vizuală nouă:** suprafață albă caldă, bleumarin și auriu, cronologie de 12 zile, bugetul protejat separat, tipografie locală Manrope și semnătura Colegiului Național „Ștefan cel Mare”; adaptare pentru desktop, tabletă și telefon.
 - **Alegeri cu previzualizare:** selectezi o opțiune și vezi costul, suma rămasă și media orientativă pe zi. Banii se debitează numai la confirmare.
 - **Traseu vizibil:** cronologia celor 12 zile, bonul actualizat, feedback după fiecare decizie și reluarea exactă a progresului.
 - **Bilanț și alternative:** combini liber opțiunile celor trei decizii, compari toate cele opt trasee, urmărești graficul și poți deschide valorile pe zile într-un tabel. Traseul original rămâne păstrat.

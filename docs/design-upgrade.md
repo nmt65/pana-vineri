@@ -1,22 +1,23 @@
 # Direcția vizuală · Până vineri
 
-Upgrade-ul păstrează metafora bonului, sumele și neutralitatea pedagogică a simulatorului. Fundalul crem, verdele închis, accentele coral și tipografia editorială susțin o experiență clară și memorabilă.
+Actualizare: redesignul final preia ca direcție compoziția editorială a site-ului ONTIC 2027 — alb cald, bleumarin, accent auriu, titluri ample și mult spațiu liber — fără a copia conținutul sau codul acestuia. Cronologia de 12 zile este elementul distinctiv; nu reprezintă o săptămână calendaristică.
+
+Redesignul păstrează sumele și neutralitatea pedagogică a simulatorului. Interfața tratează cronologia, bugetul și alegerea ca instrumente de lucru, cu o acțiune principală clară.
 
 ## Paletă
 
 | Rol | Culoare |
 | --- | --- |
-| Fundal cald | `#f7f5ed` |
-| Text principal | `#172a26` |
-| Acțiune principală | `#245d48` |
-| Accent coral | `#f07847` |
-| Suprafață mentă | `#dce9de` |
+| Câmp principal | `#fcfcfa` |
+| Text principal și acțiune principală | `#102740` |
+| Accent editorial | `#a37818` |
+| Panou de lucru | `#f5f7f8` |
 
 ## Principii
 
 - Întrebarea, bugetul și acțiunea principală au o ierarhie clară.
 - Bonul separă vizibil cei 70 lei pentru necesități de cei 200 lei flexibili.
-- Formele geometrice, ilustrațiile SVG și fonturile locale asigură o afișare independentă de servicii externe.
+- Fontul local Manrope, stema CNSCM și toate elementele interfeței sunt servite din proiect, fără dependențe la rulare.
 - O previzualizare arată impactul alegerii înainte de confirmare, fără a prezenta o opțiune drept universal corectă.
 - Animația este opțională, are controale în română și respectă preferința de mișcare redusă.
 - Graficele includ descrieri și valori numerice accesibile, iar dialogurile folosesc controale native.
@@ -33,8 +34,8 @@ Sursa a fost randată în Chromium la dimensiunea completă și verificată pent
 
 ## Ecranele aplicației
 
-- [Pagina de pornire pe desktop](previews/home-desktop.png).
-- [Pagina de pornire pe mobil](previews/home-mobile.png).
+- [Pagina de pornire pe desktop](previews/final-reference-1440.png).
+- [Pagina de pornire pe mobil](previews/final-reference-390.png).
 - [O decizie cu impactul previzualizat](previews/game-desktop.png).
 - [Bilanțul și laboratorul de alternative](previews/results-desktop.png).
 

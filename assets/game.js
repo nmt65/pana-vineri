@@ -246,7 +246,7 @@
     $("home-open").hidden = !active;
     resetButton.hidden = !state.started;
     $("start").innerHTML =
-      `${state.started ? "Continuă aventura" : "Începe aventura"} ${icon("arrow")}`;
+      `${state.started ? "Continuă simularea" : "Începe cele 12 zile"} ${icon("arrow")}`;
     $("start").setAttribute(
       "aria-label",
       state.started ? "Continuă simularea salvată" : "Începe cele 12 zile",
