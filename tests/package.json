@@ -1,0 +1,14 @@
+{
+  "name": "pana-vineri-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependency-free model tests and reproducible Playwright browser checks for Până vineri.",
+  "scripts": {
+    "test": "node --test simulation.test.cjs && node e2e.cjs",
+    "test:model": "node --test simulation.test.cjs",
+    "test:e2e": "node e2e.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

@@ -1,67 +1,668 @@
 <!doctype html>
 <html lang="ro">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0A1220">
-<title>Până vineri | Simulator de educație financiară</title>
-<meta name="description" content="12 zile, 270 de lei fictivi și trei alegeri. Experimentează consecințele deciziilor financiare într-o simulare educațională gratuită.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="assets/theme.css">
-</head>
-<body>
-<a class="skip-link" href="#acasa" id="skip-content">Sari la conținut</a>
-<main class="app">
-  <nav class="topbar" aria-label="Navigare principală">
-    <a href="#acasa" class="brand" id="brand-link" aria-label="Până vineri">
-      <svg class="brand-art" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="455" height="96" viewBox="0 0 455 96"><g transform="translate(0 2) scale(4)"><path fill="#E86D2A" fill-rule="evenodd" d="M2 1H22V22L18.67 19.4L15.33 22L12 19.4L8.67 22L5.33 19.4L2 22Z M5.2 8.35L8.05 6.35L10.94 10.54L17.95 3.5L20.35 5.95L10.42 16.43Z"/></g><g fill="#FFF4E8" aria-label="Până vineri"><path d="M127.17 60.598V77H116.445V29.387H133.246Q151.242 29.387 151.242 44.561Q151.242 51.732 146.079 56.165Q140.916 60.598 132.283 60.598ZM127.17 37.621V52.463H131.387Q139.953 52.463 139.953 44.959Q139.953 37.621 131.387 37.621Z"/><path d="M183.505 77H173.577V72.119H173.445Q170.025 77.83 163.318 77.83Q158.37 77.83 155.531 75.024Q152.693 72.219 152.693 67.537Q152.693 57.643 164.413 56.115L173.644 54.887Q173.644 49.309 167.601 49.309Q161.525 49.309 156.046 52.928V45.025Q158.238 43.896 162.039 43.033Q165.841 42.17 168.962 42.17Q183.505 42.17 183.505 56.68ZM173.644 63.188V60.896L167.468 61.693Q162.355 62.357 162.355 66.309Q162.355 68.102 163.6 69.247Q164.845 70.393 166.97 70.393Q169.925 70.393 171.784 68.351Q173.644 66.309 173.644 63.188ZM181.148 37.621H174.275L169.029 31.379L164.148 37.621H157.275L165.077 26.83H173.312Z"/><path d="M222.627 77H212.168V58.107Q212.168 50.205 206.524 50.205Q203.801 50.205 202.041 52.297Q200.282 54.389 200.282 57.609V77H189.789V43H200.282V48.379H200.414Q204.166 42.17 211.338 42.17Q222.627 42.17 222.627 56.182Z"/><path d="M257.179 77H247.251V72.119H247.118Q243.698 77.83 236.991 77.83Q232.044 77.83 229.205 75.024Q226.366 72.219 226.366 67.537Q226.366 57.643 238.087 56.115L247.317 54.887Q247.317 49.309 241.274 49.309Q235.198 49.309 229.72 52.928V45.025Q231.911 43.896 235.713 43.033Q239.514 42.17 242.636 42.17Q257.179 42.17 257.179 56.68ZM247.317 63.188V60.896L241.141 61.693Q236.028 62.357 236.028 66.309Q236.028 68.102 237.273 69.247Q238.518 70.393 240.643 70.393Q243.598 70.393 245.458 68.351Q247.317 66.309 247.317 63.188ZM254.622 27.428Q254.223 32.109 251.219 34.865Q248.214 37.621 243.333 37.621Q238.485 37.621 235.43 34.782Q232.376 31.943 232.243 27.428H238.186Q238.751 31.91 243.466 31.91Q248.014 31.91 248.645 27.428Z"/><path d="M312.663 43 300.012 77H288.059L276.006 43H287.229L293.139 63.951Q294.135 67.504 294.301 69.994H294.434Q294.666 67.637 295.663 64.15L301.705 43Z"/><path d="M320.502 37.621Q317.846 37.621 316.152 36.044Q314.459 34.467 314.459 32.176Q314.459 29.818 316.152 28.324Q317.846 26.83 320.502 26.83Q323.191 26.83 324.868 28.324Q326.545 29.818 326.545 32.176Q326.545 34.566 324.868 36.094Q323.191 37.621 320.502 37.621ZM325.682 77H315.189V43H325.682Z"/><path d="M365.327 77H354.868V58.107Q354.868 50.205 349.224 50.205Q346.501 50.205 344.741 52.297Q342.982 54.389 342.982 57.609V77H332.489V43H342.982V48.379H343.114Q346.866 42.17 354.038 42.17Q365.327 42.17 365.327 56.182Z"/><path d="M402.136 62.988H379.957Q380.488 70.393 389.287 70.393Q394.898 70.393 399.148 67.736V75.307Q394.433 77.83 386.896 77.83Q378.662 77.83 374.113 73.265Q369.564 68.699 369.564 60.531Q369.564 52.064 374.478 47.117Q379.392 42.17 386.564 42.17Q394.002 42.17 398.069 46.586Q402.136 51.002 402.136 58.572ZM392.408 56.547Q392.408 49.242 386.498 49.242Q383.974 49.242 382.131 51.334Q380.289 53.426 379.89 56.547Z"/><path d="M428.569 52.463Q426.677 51.434 424.153 51.434Q420.733 51.434 418.807 53.94Q416.882 56.447 416.882 60.764V77H406.389V43H416.882V49.309H417.014Q419.505 42.402 425.979 42.402Q427.639 42.402 428.569 42.801Z"/><path d="M436.802 37.621Q434.146 37.621 432.452 36.044Q430.759 34.467 430.759 32.176Q430.759 29.818 432.452 28.324Q434.146 26.83 436.802 26.83Q439.491 26.83 441.168 28.324Q442.845 29.818 442.845 32.176Q442.845 34.566 441.168 36.094Q439.491 37.621 436.802 37.621ZM441.982 77H431.489V43H441.982Z"/></g></svg>
-    </a>
-    <div class="nav-actions"><button type="button" class="reset" id="home-open" hidden>Acasă</button><button type="button" class="reset" id="guide-open">Cum se joacă</button><button type="button" class="reset" id="reset-open" hidden>Reia jocul</button></div>
-  </nav>
-
-  <section class="intro" id="acasa">
-    <div class="hero">
-      <div>
-        <p class="eyebrow">Simulator financiar · Banometrie</p>
-        <h1 id="intro-title" tabindex="-1">Îți ajung <em>până vineri?</em></h1>
-        <p class="lead">Ai 270 de lei și 12 zile până la următorii bani. Păstrezi 70 de lei pentru drum și mâncare. Restul îl decid alegerile tale.</p>
-        <div class="stats-line"><span class="pill"><b>12</b> zile simulate</span><span class="pill"><b>3</b> alegeri</span><span class="pill"><b>4–6</b> minute</span></div><p class="terms"><strong>Reper propus pentru această rundă:</strong> minimum 50 lei flexibili la final. Este o convenție didactică, nu o regulă universală.</p>
-        <button type="button" class="start" id="start">Începe cele 12 zile</button>
-        <p class="terms">Gratuit · Fără cont · Fără bani reali · Progres salvat local.</p>
-      </div>
-      <div class="ticket-preview" aria-label="Exemplu de bon al unei decizii">
-        <article class="paper">
-          <div class="paper-head"><strong>BON DE PORNIRE</strong><span>12 ZILE</span></div>
-          <h2>Banii de azi</h2>
-          <dl><div><dt>În portofel</dt><dd>270 lei</dd></div><div><dt>Pentru drum și mâncare</dt><dd>−70 lei</dd></div></dl>
-          <div class="paper-total"><strong>200</strong><span>lei flexibili</span></div>
-          <p class="paper-note">16,67 lei pe zi până la următorii bani.</p>
-        </article>
-      </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ed" />
+    <meta
+      name="description"
+      content="12 zile, 270 de lei fictivi și alegeri care contează. Descoperă Până vineri: simulatorul financiar interactiv Banometrie, gratuit și fără cont."
+    />
+    <title>Până vineri — Banii tăi. Alegerile tale.</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link
+      rel="preload"
+      href="assets/fonts/dm-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/theme.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#acasa" id="skip-content">Sari la conținut</a>
+    <svg
+      class="icon-defs"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24">
+          <path d="M5 12h14m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" />
+          <path d="m8 12 3 3 5-6" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path d="m9 5 11 7-11 7Z" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M6 18 18 6" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="m5 12 4 4L19 6" />
+        </symbol>
+        <symbol id="i-receipt" viewBox="0 0 32 32">
+          <path d="M7 3h18v26l-4-3-5 3-5-3-4 3V3Z" />
+          <path d="M12 9h8m-8 5h8m-8 5h4" />
+        </symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24">
+          <path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="app">
+      <header class="topbar">
+        <a
+          href="#acasa"
+          class="brand"
+          id="brand-link"
+          aria-label="Până vineri — acasă"
+          ><span class="brand-mark"
+            ><svg class="icon"><use href="#i-receipt" /></svg></span
+          ><span class="brand-name"
+            >până vineri<span>UN PROIECT BANOMETRIE</span></span
+          ></a
+        >
+        <nav class="main-nav" aria-label="Navigare principală">
+          <a class="nav-link active" id="simulator-nav" href="#acasa"
+            >Simulator</a
+          ><a class="nav-link" id="lab-nav" href="#laborator"
+            >Laborator de buget <span class="new-label">NOU</span></a
+          >
+        </nav>
+        <div class="nav-actions">
+          <button type="button" class="reset" id="home-open" hidden>
+            Acasă</button
+          ><button type="button" class="guide-button" id="guide-open">
+            <span aria-hidden="true">?</span> Cum se joacă</button
+          ><button type="button" class="reset" id="reset-open" hidden>
+            Reia jocul
+          </button>
+        </div>
+      </header>
+      <p id="storage-status" class="storage-status" role="status" hidden></p>
+      <main>
+        <section class="intro" id="acasa" aria-labelledby="intro-title">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">
+                <span class="status-dot"></span> UN MIC JOC. O LECȚIE MARE.
+              </p>
+              <h1 id="intro-title" tabindex="-1">
+                Banii tăi.<br />Alegerile tale.<br /><em>Până vineri.</em>
+              </h1>
+              <p class="lead">
+                Ai <strong>270 de lei</strong> și 12 zile până la următorii
+                bani. Un concert, un abonament, o surpriză.<br />Tu alegi.
+                Bugetul ține minte.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="start" id="start">
+                  Începe cele 12 zile</button
+                ><button type="button" class="film-button" id="film-open">
+                  <span class="play-circle"
+                    ><svg class="icon"><use href="#i-play" /></svg
+                  ></span>
+                  Povestea în 12 secunde
+                </button>
+              </div>
+              <div class="trust-line">
+                <span
+                  ><svg class="icon"><use href="#i-clock" /></svg>4–6
+                  minute</span
+                ><span
+                  ><svg class="icon"><use href="#i-shield" /></svg>Fără
+                  cont</span
+                ><span
+                  ><svg class="icon"><use href="#i-check" /></svg>100% bani
+                  fictivi</span
+                >
+              </div>
+            </div>
+            <div
+              class="hero-art"
+              aria-label="Bugetul de pornire: 270 lei, 70 lei protejați, 200 lei flexibili pentru 12 zile"
+            >
+              <div class="art-grid" aria-hidden="true"></div>
+              <div class="art-caption" aria-hidden="true">
+                <span class="status-dot"></span> PORTOFELUL TĂU, ZIUA 01
+              </div>
+              <div class="day-sticker" aria-hidden="true">
+                <strong>12</strong><span>zile.<br />tu decizi.</span>
+              </div>
+              <div class="budget-slip">
+                <div class="slip-top">
+                  <span class="slip-brand"
+                    ><svg class="icon"><use href="#i-receipt" /></svg> până
+                    vineri</span
+                  ><span>NR. 001</span>
+                </div>
+                <p class="slip-overline">TOTUL ÎNCEPE CU</p>
+                <div class="slip-amount">
+                  270<span>lei</span
+                  ><svg class="icon"><use href="#i-spark" /></svg>
+                </div>
+                <div class="slip-divider"></div>
+                <div class="slip-line">
+                  <span>Drum & mâncare</span><strong>−70 lei</strong>
+                </div>
+                <div class="protected-label">
+                  <svg class="icon"><use href="#i-shield" /></svg> Puși deoparte
+                  pentru necesități
+                </div>
+                <div class="slip-balance">
+                  <span>AI LIBERTATE SĂ ALEGI CU</span>
+                  <div>
+                    <strong>200</strong><b>lei</b
+                    ><span class="balance-arrow"
+                      ><svg class="icon arrow-diagonal" aria-hidden="true">
+                        <use href="#i-arrow" /></svg
+                    ></span>
+                  </div>
+                </div>
+                <div class="slip-footer">
+                  <span>BANI FICTIVI. ALEGERI REALE.</span>
+                  <div class="barcode" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="protected-card" aria-hidden="true">
+                <span class="protected-icon"
+                  ><svg class="icon"><use href="#i-shield" /></svg
+                ></span>
+                <div>
+                  <span>Planul începe cu grijă.</span
+                  ><strong>70 lei protejați</strong>
+                </div>
+                <svg class="icon"><use href="#i-check" /></svg>
+              </div>
+              <div class="route-note" aria-hidden="true">
+                <span>LUNI</span><i></i><i></i><i></i><i></i><i></i><i></i
+                ><i></i><i></i><i></i><i></i
+                ><span
+                  >VINERI
+                  <svg class="icon arrow-diagonal" aria-hidden="true">
+                    <use href="#i-arrow" /></svg
+                ></span>
+              </div>
+            </div>
+          </div>
+          <div class="experience-strip">
+            <p>
+              <svg class="icon"><use href="#i-spark" /></svg> Viața nu vine cu
+              un buget perfect.<br /><strong>Dar poți exersa alegerile.</strong>
+            </p>
+            <div><strong>12</strong><span>zile simulate</span></div>
+            <div><strong>3</strong><span>momente de decizie</span></div>
+            <div><strong>8</strong><span>trasee de explorat</span></div>
+          </div>
+          <section class="scenario-section" aria-labelledby="scenarios-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">ÎN URMĂTOARELE 12 ZILE</p>
+                <h2 id="scenarios-title">Planuri. Tentații. <em>Viață.</em></h2>
+              </div>
+              <p>
+                Nu există o singură alegere corectă. <br />Există ce contează
+                pentru tine.
+              </p>
+            </div>
+            <div class="scenario-grid">
+              <button
+                class="scenario-card concert-card"
+                type="button"
+                data-preview="concert"
+                aria-label="Vezi scenariul din ziua 1: concertul"
+              >
+                <span class="scenario-meta"
+                  ><span>ZIUA 01</span><span>EXPERIENȚE</span></span
+                ><span class="scenario-drawing" aria-hidden="true"
+                  ><span class="mini-ticket"
+                    ><span>LIVE<br /><b>TONIGHT</b></span
+                    ><svg viewBox="0 0 48 48">
+                      <path d="M19 33V12l21-4v21M19 17l21-4" />
+                      <ellipse cx="13" cy="34" rx="6" ry="4" />
+                      <ellipse cx="34" cy="30" rx="6" ry="4" /></svg
+                    ><span class="ticket-cost">90 LEI</span></span
+                  ><span class="ticket-spark"
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="#i-spark" /></svg></span></span
+                ><span class="scenario-title"
+                  >„Mai vii la concert?”
+                  <svg class="icon arrow-diagonal" aria-hidden="true">
+                    <use href="#i-arrow" /></svg></span
+                ><span class="scenario-copy"
+                  >Prietenii cumpără azi. Amintiri sau mai mult spațiu în
+                  buget?</span
+                >
+              </button>
+              <button
+                class="scenario-card music-card"
+                type="button"
+                data-preview="subscription"
+                aria-label="Vezi scenariul din ziua 4: abonamentul"
+              >
+                <span class="scenario-meta"
+                  ><span>ZIUA 04</span><span>OBICEIURI</span></span
+                ><span class="scenario-drawing" aria-hidden="true"
+                  ><span class="mini-player"
+                    ><span class="album-art">♫</span
+                    ><span class="player-details"
+                      ><b>Pe repeat.</b><span>39 lei / lună</span
+                      ><span class="player-wave"
+                        ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+                        ><i></i><i></i><i></i><i></i></span></span
+                    ><span class="player-toggle">Ⅱ</span></span
+                  ></span
+                ><span class="scenario-title"
+                  >Încă o lună de muzică?
+                  <svg class="icon arrow-diagonal" aria-hidden="true">
+                    <use href="#i-arrow" /></svg></span
+                ><span class="scenario-copy"
+                  >Pare o sumă mică. Dar unele cheltuieli au obiceiul să
+                  revină.</span
+                >
+              </button>
+              <button
+                class="scenario-card surprise-card"
+                type="button"
+                data-preview="surprise"
+                aria-label="Vezi scenariul din ziua 8: cheltuiala neprevăzută"
+              >
+                <span class="scenario-meta"
+                  ><span>ZIUA 08</span><span>NEPREVĂZUT</span></span
+                ><span class="scenario-drawing" aria-hidden="true"
+                  ><span class="charger-art"
+                    ><svg viewBox="0 0 180 100">
+                      <path
+                        class="charger-wire"
+                        d="M71 75v8c0 17 35 14 35 0V55c0-15 29-15 29 0v28"
+                      />
+                      <rect x="51" y="25" width="40" height="48" rx="11" />
+                      <path d="M61 25V11m20 14V11M69 38l-5 12h10l-5 12" />
+                      <rect
+                        x="126"
+                        y="80"
+                        width="18"
+                        height="12"
+                        rx="3"
+                      /></svg></span
+                  ><span class="surprise-badge"
+                    >Ups.<span>65 lei</span></span
+                  ></span
+                ><span class="scenario-title"
+                  >Asta nu era în plan.
+                  <svg class="icon arrow-diagonal" aria-hidden="true">
+                    <use href="#i-arrow" /></svg></span
+                ><span class="scenario-copy"
+                  >Încărcătorul s-a stricat. Ce faci când bugetul are o
+                  surpriză?</span
+                >
+              </button>
+            </div>
+          </section>
+          <section
+            class="budget-lab"
+            id="laborator"
+            aria-labelledby="lab-title"
+          >
+            <div class="lab-intro">
+              <p class="eyebrow">
+                <svg class="icon"><use href="#i-spark" /></svg> LOC DE
+                EXPERIMENTAT
+              </p>
+              <h2 id="lab-title" tabindex="-1">
+                Fă loc pentru<br /><em>ce contează.</em>
+              </h2>
+              <p>
+                Mută sumele. Schimbă zilele. Vezi cum arată un buget care lasă
+                și puțin loc de respirat.
+              </p>
+              <p class="lab-note">
+                Un experiment separat de joc. Cifre fictive, fără reguli
+                universale.
+              </p>
+              <div
+                class="lab-presets"
+                role="group"
+                aria-label="Exemple de buget"
+              >
+                <button
+                  type="button"
+                  class="preset active"
+                  data-preset="game"
+                  aria-pressed="true"
+                >
+                  Scenariul jocului</button
+                ><button
+                  type="button"
+                  class="preset"
+                  data-preset="week"
+                  aria-pressed="false"
+                >
+                  O săptămână</button
+                ><button
+                  type="button"
+                  class="preset"
+                  data-preset="weekend"
+                  aria-pressed="false"
+                >
+                  Un weekend
+                </button>
+              </div>
+            </div>
+            <div class="lab-workbench">
+              <div class="lab-sliders">
+                <div class="slider-field">
+                  <label for="lab-budget"
+                    >Buget total
+                    <output id="lab-budget-value" for="lab-budget"
+                      >270 lei</output
+                    ></label
+                  ><input
+                    id="lab-budget"
+                    type="range"
+                    min="100"
+                    max="700"
+                    step="10"
+                    value="270"
+                  />
+                  <div class="slider-bounds">
+                    <span>100 lei</span><span>700 lei</span>
+                  </div>
+                </div>
+                <div class="slider-field">
+                  <label for="lab-needs"
+                    >Necesități protejate
+                    <output id="lab-needs-value" for="lab-needs"
+                      >70 lei</output
+                    ></label
+                  ><input
+                    id="lab-needs"
+                    type="range"
+                    min="0"
+                    max="270"
+                    step="5"
+                    value="70"
+                  />
+                </div>
+                <div class="slider-field">
+                  <label for="lab-reserve"
+                    >Rezervă propusă
+                    <output id="lab-reserve-value" for="lab-reserve"
+                      >50 lei</output
+                    ></label
+                  ><input
+                    id="lab-reserve"
+                    type="range"
+                    min="0"
+                    max="200"
+                    step="5"
+                    value="50"
+                  />
+                </div>
+                <div class="slider-field">
+                  <label for="lab-days"
+                    >Zile până la următorii bani
+                    <output id="lab-days-value" for="lab-days"
+                      >12 zile</output
+                    ></label
+                  ><input
+                    id="lab-days"
+                    type="range"
+                    min="1"
+                    max="30"
+                    value="12"
+                  />
+                </div>
+              </div>
+              <div class="lab-result">
+                <div class="lab-result-label">SPAȚIU DE CHELTUIT, ÎN MEDIE</div>
+                <p class="daily-amount">
+                  <strong id="lab-daily">12,50</strong><span>lei / zi</span>
+                </p>
+                <div
+                  class="lab-allocation"
+                  role="img"
+                  id="lab-allocation"
+                  aria-label="70 lei necesități, 50 lei rezervă, 150 lei disponibili"
+                >
+                  <span id="allocation-needs"></span
+                  ><span id="allocation-reserve"></span
+                  ><span id="allocation-spend"></span>
+                </div>
+                <div class="allocation-legend">
+                  <span><i></i>Necesități <b id="legend-needs">70 lei</b></span
+                  ><span><i></i>Rezervă <b id="legend-reserve">50 lei</b></span
+                  ><span
+                    ><i></i>De cheltuit <b id="legend-spend">150 lei</b></span
+                  >
+                </div>
+                <p id="lab-formula" class="lab-formula">
+                  (270 − 70 − 50) ÷ 12 zile
+                </p>
+                <p class="lab-feedback" id="lab-feedback">
+                  Un pic de spațiu pentru neprevăzut, în fiecare plan.
+                </p>
+                <p
+                  class="sr-only"
+                  id="lab-announcement"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </div>
+          </section>
+          <section class="closing-note">
+            <span class="closing-icon"
+              ><svg class="icon"><use href="#i-receipt" /></svg
+            ></span>
+            <div>
+              <h2>Mai mult decât un bon.<br />O idee pentru data viitoare.</h2>
+              <p>
+                La final, compari traseele și îți scrii propria regulă. <br />Fără
+                note. Fără judecată. Doar un pic mai multă claritate.
+              </p>
+            </div>
+            <button type="button" class="start" id="start-bottom">
+              Hai să încercăm
+              <svg class="icon arrow-diagonal" aria-hidden="true">
+                <use href="#i-arrow" />
+              </svg>
+            </button>
+          </section>
+        </section>
+        <section
+          class="game"
+          id="joc"
+          data-active="false"
+          aria-labelledby="game-title"
+        >
+          <div class="statusbar">
+            <div>
+              <p class="eyebrow">
+                SIMULAREA TA <span id="journey-count"></span>
+              </p>
+              <h1 id="game-title" tabindex="-1">
+                Un pas mai aproape de vineri.
+              </h1>
+              <p class="status-copy" id="status-copy"></p>
+            </div>
+            <div class="money" aria-label="Situația banilor">
+              <div>
+                <span>În portofel</span><strong id="cash">270 lei</strong>
+              </div>
+              <div><span>Protejați</span><strong>70 lei</strong></div>
+              <div>
+                <span>Flexibili</span><strong id="flex">200 lei</strong>
+              </div>
+            </div>
+          </div>
+          <div class="week" role="group" aria-label="Cronologia celor 12 zile">
+            <div class="week-track" id="week">
+              <span
+                class="ticket-strip"
+                id="ticket-strip"
+                aria-hidden="true"
+              ></span>
+            </div>
+          </div>
+          <div id="scene"></div>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <div>
+          <a class="footer-brand" href="#acasa"
+            >până vineri<svg class="icon arrow-diagonal" aria-hidden="true">
+              <use href="#i-arrow" /></svg
+          ></a>
+          <p>Un proiect Banometrie. Pentru alegeri mai conștiente.</p>
+        </div>
+        <div>
+          <span>Gratuit. Fără cont. Progres păstrat în acest browser.</span
+          ><a
+            href="https://www.howeconomicsworks.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Explorează How Economics Works
+            <svg class="icon arrow-diagonal" aria-hidden="true">
+              <use href="#i-arrow" /></svg
+          ></a>
+        </div>
+      </footer>
     </div>
-    <section class="intro-explainer" aria-labelledby="how-title"><p class="eyebrow">Experiența</p><h2 id="how-title">Trei alegeri. Un buget. Tu decizi.</h2><div class="step-grid"><article class="step-card"><small>01</small><h3>Primești bugetul</h3><p>Ai 270 lei fictivi, dintre care 70 lei sunt alocați pentru necesități. Cei 200 lei flexibili sunt la dispoziția ta.</p></article><article class="step-card"><small>02</small><h3>Trăiești consecințele</h3><p>Un concert, un abonament și o cheltuială neprevăzută îți testează prioritățile. Vezi imediat ce rămâne.</p></article><article class="step-card"><small>03</small><h3>Compari și înveți</h3><p>Schimbă o singură decizie, compară cele două trasee și formulează o regulă pe care ai folosi-o în viața reală.</p></article></div></section>
-  </section>
-
-  <section class="game" id="joc" data-active="false" aria-labelledby="game-title">
-    <div class="statusbar">
-      <div><p class="eyebrow">Traseul tău</p><h1 id="game-title" tabindex="-1">Până vineri</h1><p class="status-copy" id="status-copy"></p></div>
-      <div class="money" aria-label="Situația banilor"><div><span>În portofel</span><strong id="cash">270 lei</strong></div><div><span>Protejați</span><strong>70 lei</strong></div><div><span>Flexibili</span><strong id="flex">200 lei</strong></div></div>
-    </div>
-    <div class="week" role="group" aria-label="Cronologia celor 12 zile"><div class="week-track" id="week"><span class="ticket-strip" id="ticket-strip" aria-hidden="true"></span></div></div>
-    <div id="scene"></div>
-  </section>
-<footer class="site-footer"><p><strong>Până vineri</strong> · Proiect de educație financiară pentru adolescenți</p><p>Resursă complementară: <a href="https://www.howeconomicsworks.com/" target="_blank" rel="noopener noreferrer">How Economics Works ↗</a></p></footer>
-</main>
-
-<dialog class="modal" id="guide-dialog" aria-labelledby="guide-title"><form method="dialog" class="modal-inner"><p class="eyebrow">Ghid rapid</p><h2 id="guide-title">Cum se joacă?</h2><ol><li>Pornești cu 270 lei fictivi: 70 lei protejați pentru drum și mâncare, 200 lei flexibili.</li><li>Iei trei decizii în 12 zile simulate și urmărești bugetul rămas.</li><li>La final, compari o alternativă și îți formulezi propria regulă.</li></ol><p>Reperul de 50 lei este didactic. Nu există un răspuns universal corect. Datele rămân în browser, nu sunt trimise către un server.</p><button class="continue guide-close" value="close">Am înțeles</button></form></dialog>
-<dialog class="modal" id="reset-dialog" aria-labelledby="reset-title">
-  <form method="dialog" class="modal-inner"><h2 id="reset-title">Reiei de la început?</h2><p>Alegerile și regula salvată pe acest dispozitiv vor fi șterse.</p><div class="modal-actions"><button value="cancel" class="cancel" autofocus>Păstrează traseul</button><button value="confirm" class="confirm">Reia jocul</button></div></form>
-</dialog>
-<dialog class="modal" id="finish-dialog" aria-labelledby="finish-title">
-  <form method="dialog" class="modal-inner"><h2 id="finish-title">Închei sesiunea?</h2><p>Alegerile și regula salvată în acest browser vor fi șterse înaintea următorului elev.</p><div class="modal-actions"><button value="cancel" class="cancel" autofocus>Păstrează traseul</button><button value="confirm" class="confirm">Șterge sesiunea</button></div></form>
-</dialog>
-
-<script src="assets/game.js" defer></script>
-</body>
+    <dialog class="modal" id="guide-dialog" aria-labelledby="guide-title">
+      <form method="dialog" class="modal-inner">
+        <p class="eyebrow">GHID RAPID</p>
+        <h2 id="guide-title">12 zile. Tu la butoane.</h2>
+        <ol class="guide-steps">
+          <li>
+            <strong>Pornești cu 270 lei.</strong
+            ><span
+              >70 lei sunt protejați pentru drum și mâncare. 200 lei rămân
+              flexibili.</span
+            >
+          </li>
+          <li>
+            <strong>Explorezi trei alegeri.</strong
+            ><span
+              >Selectezi o opțiune, vezi impactul în buget și apoi o
+              confirmi.</span
+            >
+          </li>
+          <li>
+            <strong>Schimbi perspectiva.</strong
+            ><span
+              >La final, experimentezi cu alternative și îți scrii propria
+              regulă.</span
+            >
+          </li>
+        </ol>
+        <p class="terms">
+          Reperul de 50 lei este didactic. Nu există un răspuns universal
+          corect. Progresul este păstrat local și nu este trimis către un
+          server.
+        </p>
+        <button class="continue guide-close" value="close">
+          Am înțeles <span aria-hidden="true">→</span>
+        </button>
+      </form>
+    </dialog>
+    <dialog class="modal" id="reset-dialog" aria-labelledby="reset-title">
+      <form method="dialog" class="modal-inner">
+        <p class="eyebrow">UN NOU ÎNCEPUT</p>
+        <h2 id="reset-title">Reiei de la început?</h2>
+        <p>Alegerile și regula salvată pe acest dispozitiv vor fi șterse.</p>
+        <div class="modal-actions">
+          <button value="cancel" class="cancel" autofocus>
+            Păstrează traseul</button
+          ><button value="confirm" class="confirm">Reia jocul</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="modal" id="finish-dialog" aria-labelledby="finish-title">
+      <form method="dialog" class="modal-inner">
+        <h2 id="finish-title">Închei sesiunea?</h2>
+        <p>
+          Alegerile și regula salvată în acest browser vor fi șterse înaintea
+          următorului elev.
+        </p>
+        <div class="modal-actions">
+          <button value="cancel" class="cancel" autofocus>
+            Păstrează traseul</button
+          ><button value="confirm" class="confirm">Șterge sesiunea</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog
+      class="modal preview-modal"
+      id="preview-dialog"
+      aria-labelledby="preview-title"
+    >
+      <form method="dialog" class="modal-inner">
+        <button
+          class="close-button"
+          value="close"
+          aria-label="Închide previzualizarea"
+        >
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+        <p class="eyebrow" id="preview-day"></p>
+        <h2 id="preview-title"></h2>
+        <p id="preview-copy"></p>
+        <div class="preview-fact" id="preview-fact"></div>
+        <p class="terms">
+          Vei face această alegere în timpul simulării. Fiecare opțiune are un
+          beneficiu și un compromis.
+        </p>
+        <button class="continue" value="close">
+          Am înțeles <span aria-hidden="true">→</span>
+        </button>
+      </form>
+    </dialog>
+    <dialog
+      class="modal film-modal"
+      id="film-dialog"
+      aria-labelledby="film-title"
+    >
+      <div class="film-header">
+        <div>
+          <p class="eyebrow">POVESTEA PE SCURT</p>
+          <h2 id="film-title">12 zile. 270 lei. Tu decizi.</h2>
+        </div>
+        <button
+          type="button"
+          class="close-button"
+          id="film-close"
+          aria-label="Închide animația"
+        >
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div id="motion-root">
+        <p class="motion-loading" role="status">Pregătim povestea…</p>
+      </div>
+      <p class="film-caption">
+        <strong
+          >270 lei la început − 70 lei pentru necesități = 200 lei
+          flexibili.</strong
+        ><br />12 zile simulate. 3 alegeri. Animația poate fi oprită oricând.
+      </p>
+    </dialog>
+    <noscript
+      ><div class="noscript-note">
+        Simulatorul și laboratorul au nevoie de JavaScript. Activează-l în
+        browser pentru a putea face alegeri și calcula bugetul.
+      </div></noscript
+    >
+    <script src="assets/simulation.js" defer></script>
+    <script src="assets/game.js" defer></script>
+    <script src="assets/lab.js" defer></script>
+  </body>
 </html>

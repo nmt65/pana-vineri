@@ -1,223 +1,409 @@
-(()=>{
-  'use strict';
-  const STORAGE='pana-vineri-state-v2';
-  const days=['Lun','Mar','Mie','Joi','Vin','Sâm','Dum','Lun','Mar','Mie','Joi','Vin'];
-  const events=[
-    {id:'concert',day:1,daysLeft:12,kicker:'Ziua 1 · mesaj de la un coleg',title:'Mai vii la concert?',copy:'Biletul costă 90 de lei. Prietenii cumpără azi, iar tu ai 200 de lei flexibili pentru cele 12 zile simulate.',detail:'Alegerea nu are un răspuns corect. Vezi ce bani rămân și ce beneficiu sau sacrificiu alegi.',choices:[{id:'buy',label:'Cumpăr biletul',cost:90,note:'−90 lei',benefit:'Mergi la concert în intervalul simulat.',sacrifice:'Rămân cu 90 lei mai puțin pentru alegeri ulterioare.'},{id:'nobuy',label:'Nu cumpăr biletul în cele 12 zile',cost:0,note:'0 lei în simulare',benefit:'Păstrezi 90 lei flexibili în scenariu.',sacrifice:'Renunți la concert în acest interval.'}]},
-    {id:'subscription',day:4,daysLeft:9,kicker:'Ziua 4 · perioada gratuită se termină',title:'Păstrezi muzica fără reclame?',copy:'Abonamentul costă 39 de lei pe lună. Plata pare mică, dar se repetă automat.',detail:'În simulare se debitează o singură plată. Un an înseamnă 12 plăți egale, adică 468 lei.',choices:[{id:'keep',label:'Păstrez abonamentul',cost:39,note:'−39 lei',benefit:'Ai muzică fără reclame în perioada plătită.',sacrifice:'Scad banii flexibili disponibili acum.'},{id:'cancel',label:'Îl opresc acum',cost:0,note:'0 lei',benefit:'Păstrezi banii în simulare.',sacrifice:'Renunți la funcțiile plătite ale abonamentului.'}]},
-    {id:'surprise',day:8,daysLeft:5,kicker:'Ziua 8 · apare ceva neplanificat',title:'Ți s-a stricat încărcătorul',copy:'Ai nevoie de telefon pentru drum și școală. Un încărcător nou costă 65 de lei, iar un coleg îți poate împrumuta unul până vineri.',detail:'Cheltuielile neprevăzute arată cât spațiu au lăsat alegerile anterioare.',choices:[{id:'replace',label:'Cumpăr unul nou',cost:65,note:'−65 lei',benefit:'Ai un încărcător propriu pentru telefon.',sacrifice:'Scad 65 lei din banii flexibili.'},{id:'borrow',label:'Împrumut până vineri',cost:0,note:'0 lei',benefit:'Păstrezi banii în intervalul simulat.',sacrifice:'Folosești un obiect care trebuie returnat.'}]}
+(() => {
+  "use strict";
+  const M = window.PanaVineri;
+  const { EVENTS: events, BUDGET: budget, format } = M;
+  const STORAGE = "pana-vineri-state-v3";
+  const LEGACY_STORAGE = "pana-vineri-state-v2";
+  const dayNames = [
+    "Lun",
+    "Mar",
+    "Mie",
+    "Joi",
+    "Vin",
+    "Sâm",
+    "Dum",
+    "Lun",
+    "Mar",
+    "Mie",
+    "Joi",
+    "Vin",
   ];
-  let state=load();
-  const intro=document.querySelector('.intro');
-  const game=document.querySelector('.game');
-  const scene=document.getElementById('scene');
-  const dialog=document.getElementById('reset-dialog');
-  const finishDialog=document.getElementById('finish-dialog');
-  const resetButton=document.getElementById('reset-open');
-  const week=document.getElementById('week');
-  const ticketStrip=document.getElementById('ticket-strip');
+  const $ = (id) => document.getElementById(id);
+  let storageWarning = "";
+  let state = load();
+  let view =
+    state.started && !["#acasa", "#laborator"].includes(location.hash)
+      ? "game"
+      : "home";
+  const intro = document.querySelector(".intro");
+  const game = document.querySelector(".game");
+  const scene = $("scene");
+  const resetDialog = $("reset-dialog");
+  const finishDialog = $("finish-dialog");
+  const resetButton = $("reset-open");
+  const icons = {
+    ticket:
+      '<path d="M4 7h24v5a4 4 0 0 0 0 8v5H4v-5a4 4 0 0 0 0-8V7Z"/><path d="M21 8v3m0 4v2m0 4v3M10 13l5 3-5 3v-6Z"/>',
+    music:
+      '<path d="M12 24V8l15-3v16M12 12l15-3"/><ellipse cx="8" cy="24" rx="4" ry="3"/><ellipse cx="23" cy="21" rx="4" ry="3"/>',
+    charger:
+      '<path d="M10 3v6m12-6v6M8 9h16v8a8 8 0 0 1-16 0V9Zm8 16v4M18 13l-4 5h5l-4 5"/>',
+    check: '<path d="m7 16 6 6L26 9"/>',
+    arrow: '<path d="M5 16h22m-8-8 8 8-8 8"/>',
+    shield:
+      '<path d="m16 3 11 4v8c0 7-11 14-11 14S5 22 5 15V7l11-4Z"/><path d="m11 15 4 4 7-8"/>',
+    compare: '<path d="M7 7h19m-5-5 5 5-5 5M25 25H6m5-5-5 5 5 5"/>',
+    wallet:
+      '<path d="M27 10V6H7a4 4 0 0 0 0 8h22v14H7a4 4 0 0 1-4-4V10m26 7h-8v7h8M24 20h1"/>',
+  };
+  function icon(name, className = "") {
+    return `<svg class="ui-icon ${className}" viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.wallet}</svg>`;
+  }
+  function escapeHtml(value) {
+    return String(value).replace(
+      /[&<>'"]/g,
+      (char) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          "'": "&#39;",
+          '"': "&quot;",
+        })[char],
+    );
+  }
+  function load() {
+    try {
+      const saved =
+        localStorage.getItem(STORAGE) ?? localStorage.getItem(LEGACY_STORAGE);
+      return M.restore(saved ? JSON.parse(saved) : null);
+    } catch {
+      storageWarning =
+        "Salvarea locală nu este disponibilă sau nu a putut fi citită. Poți continua pe această pagină.";
+      return M.initialState();
+    }
+  }
+  function showStorageStatus() {
+    let status = $("storage-status");
+    if (!status) {
+      status = document.createElement("p");
+      status.id = "storage-status";
+      status.className = "storage-status";
+      status.setAttribute("role", "status");
+      document
+        .querySelector(".topbar")
+        .insertAdjacentElement("afterend", status);
+    }
+    status.hidden = !storageWarning;
+    status.textContent = storageWarning;
+  }
+  function save() {
+    try {
+      localStorage.setItem(STORAGE, JSON.stringify(state));
+      localStorage.removeItem(LEGACY_STORAGE);
+      storageWarning = "";
+      showStorageStatus();
+      return true;
+    } catch {
+      storageWarning =
+        "Browserul a blocat salvarea. Poți juca în continuare, dar progresul se poate pierde când închizi pagina.";
+      showStorageStatus();
+      return false;
+    }
+  }
+  function totals(choices = state.choices) {
+    return M.totals(choices);
+  }
+  function selectedFor(event, choices = state.choices) {
+    return M.choiceFor(event, choices);
+  }
+  function moveFocus(id) {
+    $(id)?.focus({ preventScroll: false });
+  }
 
-  function initialState(started=false){
-    return {version:2,started,stage:0,choices:{},alternate:null,reflection:'',feedback:null};
+  function updateChrome() {
+    const total = totals();
+    $("cash").textContent = format(total.cash);
+    $("flex").textContent = format(total.flex);
+    const current = events[state.stage];
+    const decisionCount = state.stage + (state.feedback ? 1 : 0);
+    if ($("journey-count"))
+      $("journey-count").textContent = `${decisionCount} / 3 alegeri`;
+    $("status-copy").textContent = current
+      ? `Ziua ${current.day} din 12 · ${current.daysLeft} zile rămase, inclusiv azi.`
+      : "12 zile, trei alegeri și un traseu care îți aparține.";
+    const activeIndex = current ? current.day - 1 : 11;
+    $("ticket-strip").style.setProperty(
+      "--ticket-width",
+      `${(100 * (12 - activeIndex)) / 12}%`,
+    );
+    $("week")
+      .querySelectorAll(".day")
+      .forEach((day) => day.remove());
+    $("week").insertAdjacentHTML(
+      "beforeend",
+      dayNames
+        .map((name, index) => {
+          const event = events.find((item) => item.day === index + 1);
+          const dayClass =
+            index < activeIndex ? "past" : index === activeIndex ? "now" : "";
+          const label = `Ziua ${index + 1}, ${name}${event ? ", " + event.category : ""}${index === activeIndex ? ", acum" : ""}`;
+          return `<span class="day ${dayClass}${event ? " event-day" : ""}" aria-label="${label}"${index === activeIndex ? ' aria-current="step"' : ""}><span class="day-name">${name}</span><strong>${index + 1}</strong>${event ? '<i class="day-dot" aria-hidden="true"></i>' : ""}</span>`;
+        })
+        .join(""),
+    );
   }
-  function load(){
-    try{
-      const saved=JSON.parse(localStorage.getItem(STORAGE));
-      if(saved?.version!==2||saved.started!==true)return initialState();
-      const restored=initialState(true);
-      for(const event of events.slice(0,saved.stage)){
-        const option=saved.choices?.[event.id];
-        if(!event.choices.some(choice=>choice.id===option))break;
-        restored.choices[event.id]=option;
-        restored.stage+=1;
-      }
-      if(saved.feedback&&restored.stage<events.length&&saved.feedback.eventId===events[restored.stage].id&&events[restored.stage].choices.some(choice=>choice.id===saved.feedback.choiceId)){
-        restored.choices[saved.feedback.eventId]=saved.feedback.choiceId;
-        restored.feedback=saved.feedback;
-      }
-      if(restored.stage===events.length){
-        if(typeof saved.reflection==='string')restored.reflection=saved.reflection;
-        const alternative=saved.alternate;
-        const event=events.find(item=>item.id===alternative?.eventId);
-        if(event&&restored.choices[event.id]===alternative.from&&alternative.from!==alternative.to&&event.choices.some(choice=>choice.id===alternative.to))restored.alternate=alternative;
-      }
-      return restored;
-    }catch{return initialState()}
+
+  function receipt(event) {
+    const total = totals();
+    const completed = events.filter((item) => selectedFor(item));
+    return `<aside class="receipt-aside"><article class="receipt"><div class="paper-head"><strong>BONUL TRASEULUI</strong><span>ZIUA ${event.day}</span></div><h3>Fiecare leu contează.</h3><div class="receipt-row"><span>Buget de pornire</span><strong>270 lei</strong></div><div class="receipt-row protected-row"><span>Drum & mâncare</span><strong>70 lei separat</strong></div>${completed.map((item) => `<div class="receipt-row"><span>${item.id === "concert" ? "Concert" : item.id === "subscription" ? "Muzică" : "Încărcător"}</span><strong>−${format(selectedFor(item).cost)}</strong></div>`).join("")}<div class="receipt-total-label">FLEXIBILI ACUM</div><div class="receipt-result">${format(total.flex)}</div><div class="budget-meter" role="img" aria-label="${format(total.flex)} din cei 200 lei flexibili inițiali"><span style="width:${total.flex / 2}%"></span><i style="left:25%" aria-hidden="true"></i></div><p class="receipt-note">Reper de explorat: <strong>50 lei la final</strong></p><div class="receipt-barcode" aria-hidden="true"></div><p class="receipt-footnote">SIMULARE · FĂRĂ BANI REALI</p></article><div class="tip">${icon("shield")}<div><strong>Cei 70 lei sunt protejați.</strong><p>Deciziile schimbă doar bugetul flexibil. Reperul de 50 lei este didactic, nu o regulă universală.</p></div></div></aside>`;
   }
-  function save(){
-    try{localStorage.setItem(STORAGE,JSON.stringify(state));return true}
-    catch{return false}
+  function eventVisual(event) {
+    const visualCopy =
+      event.id === "concert"
+        ? ["BILET DE CONCERT", "LIVE", "90 lei · o experiență"]
+        : event.id === "subscription"
+          ? ["ABONAMENT LUNAR", "PLAY", "39 lei · în fiecare lună"]
+          : ["PLANURI NEPREVĂZUTE", "RESTART", "65 lei · sau o altă soluție"];
+    return `<div class="event-visual event-visual-${event.id}" aria-hidden="true"><div class="event-symbol">${icon(event.symbol)}</div><div class="event-visual-copy"><span>${visualCopy[0]}</span><strong>${visualCopy[1]}</strong><small>${visualCopy[2]}</small></div><svg class="event-visual-decoration" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5v90M5 50h90M18 18l64 64M18 82l64-64" fill="none" stroke="currentColor" stroke-width="1"/></svg></div>`;
   }
-  function choiceFor(event,stateChoices=state.choices){const id=stateChoices[event.id];return event.choices.find(choice=>choice.id===id)}
-  function totals(stateChoices=state.choices){
-    const spent=events.reduce((sum,event)=>sum+(choiceFor(event,stateChoices)?.cost||0),0);
-    return {spent,cash:270-spent,flex:200-spent};
+  function renderEvent(event) {
+    const total = totals();
+    scene.innerHTML = `<div class="scene"><article class="decision"><div class="scene-progress"><span>DECIZIA 0${state.stage + 1} / 03</span><span>${event.category}</span></div>${eventVisual(event)}<p class="scene-day">${event.kicker}</p><h2 id="scene-title" tabindex="-1">${event.title}</h2><p class="decision-copy">${event.copy}</p><p class="detail">${event.detail}</p><div class="choices" role="group" aria-label="Alege o variantă; confirmi în pasul următor">${event.choices.map((choice, index) => `<button class="choice choice-option${state.pending === choice.id ? " is-selected" : ""}" type="button" data-event="${event.id}" data-choice="${choice.id}" aria-pressed="${state.pending === choice.id}"><span class="choice-letter" aria-hidden="true">${index === 0 ? "A" : "B"}</span><span class="choice-content"><strong>${choice.label}</strong><small>Rămân ${format(total.flex - choice.cost)} flexibili</small></span><span class="choice-cost">${choice.note}</span></button>`).join("")}</div><div id="choice-preview" class="choice-preview" role="status" aria-live="polite"></div><button type="button" class="continue decision-confirm" id="confirm-choice"${state.pending ? "" : " disabled"}>Confirmă alegerea ${icon("arrow")}</button><p class="decision-hint">Bugetul se schimbă doar după confirmare.</p></article>${receipt(event)}</div>`;
+    updatePreview();
   }
-  function daysLeft(){return state.stage>=events.length?0:events[state.stage].daysLeft}
-  function format(value){return new Intl.NumberFormat('ro-RO',{maximumFractionDigits:2}).format(value)+' lei'}
-  function updateChrome(){
-    const total=totals();
-    document.getElementById('cash').textContent=format(total.cash);
-    document.getElementById('flex').textContent=format(total.flex);
-    const progress=state.stage<events.length?`Mai sunt ${daysLeft()} zile în scenariu.`:'Ai ajuns la finalul traseului.';
-    document.getElementById('status-copy').textContent=progress+' Simulăm doar cei 200 lei flexibili; cei 70 lei pentru necesități sunt alocați separat.';
-    const activeIndex=state.stage>=events.length?days.length-1:events[state.stage].day-1;
-    ticketStrip.style.setProperty('--ticket-width',`${100*(days.length-activeIndex)/days.length}%`);
-    week.querySelectorAll('.day').forEach(day=>day.remove());
-    week.insertAdjacentHTML('beforeend',days.map((name,index)=>{
-      const cls=index<activeIndex?'past':index===activeIndex?'now':'';
-      return `<span class="day ${cls}"${index===activeIndex?' aria-current="step"':''}>${name}<br>${index+1}</span>`
-    }).join(''));
+  function updatePreview() {
+    const event = events[state.stage];
+    const choice = event?.choices.find((item) => item.id === state.pending);
+    const preview = $("choice-preview");
+    if (!preview) return;
+    scene.querySelectorAll("[data-choice]").forEach((button) => {
+      const active = button.dataset.choice === state.pending;
+      button.classList.toggle("is-selected", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    $("confirm-choice").disabled = !choice;
+    if (!choice) {
+      preview.innerHTML = `<span class="preview-hint">${icon("compare")} Alege o variantă și vezi impactul înainte să confirmi.</span>`;
+      return;
+    }
+    const after = totals().flex - choice.cost;
+    preview.innerHTML = `<div class="preview-numbers"><div><span>Cost acum</span><strong>${format(choice.cost)}</strong></div><div><span>Flexibili după</span><strong>${format(after)}</strong></div><div><span>Ritm orientativ</span><strong>${format(after / event.daysLeft)}<small> / zi</small></strong></div></div><p class="preview-tradeoff">${choice.benefit} ${choice.sacrifice}</p><p class="preview-footnote">Media împarte banii rămași la ${event.daysLeft} zile, inclusiv azi. Nu este o cheltuială automată.</p>`;
   }
-  function receipt(event){
-    const total=totals();
-    return `<aside><article class="receipt"><div class="paper-head"><strong>SITUAȚIA DE ACUM</strong><span>${event.daysLeft} ZILE</span></div><h3>Bonul traseului</h3><div class="receipt-row"><span>Banii de la început</span><strong>270 lei</strong></div><div class="receipt-row"><span>Alocați pentru necesități</span><strong>70 lei separat</strong></div><div class="receipt-row"><span>Cheltuit din flexibil</span><strong>${format(total.spent)}</strong></div><div class="receipt-result">${format(total.flex)}</div><p class="receipt-note">bani flexibili rămași în simulare</p></article><div class="tip"><strong>Reper de scenariu</strong><br>50 lei flexibili este un reper propus, nu o regulă universală. Poți argumenta orice alegere.</div></aside>`
+  function renderFeedback(event) {
+    const choice = selectedFor(event);
+    const after = totals().flex;
+    const next = events[state.stage + 1];
+    scene.innerHTML = `<div class="scene feedback-scene"><section class="feedback"><span class="feedback-check">${icon("check")}</span><p class="scene-day">Decizia ${state.stage + 1} a fost înregistrată</p><h2 id="scene-title" tabindex="-1">${choice.label}</h2><p>${choice.benefit} ${choice.sacrifice}</p><div class="feedback-equation" aria-label="${format(after + choice.cost)} minus ${format(choice.cost)} egal ${format(after)}"><div><span>Înainte</span><strong>${format(after + choice.cost)}</strong></div><b aria-hidden="true">−</b><div><span>Cost</span><strong>${format(choice.cost)}</strong></div><b aria-hidden="true">=</b><div class="feedback-after"><span>Flexibili acum</span><strong>${format(after)}</strong></div></div><p class="feedback-safety">${icon("shield")} Cei 70 lei pentru necesități rămân separați.</p><div class="next-chapter"><span>${next ? `URMEAZĂ · ZIUA ${next.day}` : "URMEAZĂ · VINERI"}</span><p>${next ? next.category : "Bilanțul și traseele alternative"}</p></div><button type="button" class="continue" id="continue-choice">${next ? `Continuă spre ziua ${next.day}` : "Descoperă bilanțul"} ${icon("arrow")}</button></section>${receipt(event)}</div>`;
   }
-  function renderEvent(event){
-    const total=totals();
-    scene.innerHTML=`<div class="scene"><article class="decision"><div class="decision-budget" aria-label="Situația necesară alegerii"><div><span>Ziua</span><strong>${event.day} din 12</strong></div><div><span>Flexibili</span><strong>${format(total.flex)}</strong></div><div><span>Necesități</span><strong>70 lei separat</strong></div></div><p class="scene-day">${event.kicker}</p><h2 id="scene-title" tabindex="-1">${event.title}</h2><p class="decision-copy">${event.copy}</p><p class="detail">${event.detail}</p><div class="choices">${event.choices.map(choice=>`<button class="choice" type="button" data-event="${event.id}" data-choice="${choice.id}"><span>${choice.label}</span><span>${choice.note}</span></button>`).join('')}</div></article>${receipt(event)}</div>`;
+  function historyCard(event) {
+    const original = selectedFor(event);
+    const alternative = selectedFor(event, state.comparison);
+    return `<article class="history-card"><div class="history-heading">${icon(event.symbol)}<small>Ziua ${event.day}</small></div><h3 id="history-${event.id}">${event.id === "concert" ? "Concertul" : event.id === "subscription" ? "Abonamentul" : "Încărcătorul"}</h3><p class="original-choice"><span>Ai ales</span>${original.label} · ${format(original.cost)}</p><div class="compare-options" role="group" aria-label="Testează alternative pentru ${event.title}">${event.choices.map((choice) => `<button class="compare-option${alternative?.id === choice.id ? " is-selected" : ""}" type="button" data-comparison="${event.id}" data-option="${choice.id}" aria-pressed="${alternative?.id === choice.id}"><span>${choice.label}</span><strong>${choice.cost ? "−" : ""}${format(choice.cost)}</strong></button>`).join("")}</div></article>`;
   }
-  function renderFeedback(event){
-    const selected=choiceFor(event);
-    const after=totals().flex;
-    const before=after+selected.cost;
-    const next=events[state.stage+1];
-    const onward=next?`Continuă spre ziua ${next.day}`:'Vezi finalul';
-    scene.innerHTML=`<section class="feedback" aria-live="polite"><p class="scene-day">Alegerea ta</p><h2 id="scene-title" tabindex="-1">${selected.label}</h2><p>${selected.benefit} ${selected.sacrifice}</p><p class="feedback-calculation">${format(before)} − ${format(selected.cost)} = ${format(after)}</p><p>Mai sunt ${event.daysLeft} zile relevante în scenariu. Cei 70 lei pentru necesități rămân alocați separat.</p><button type="button" class="continue" id="continue-choice">${onward}</button></section>`;
+  function chart() {
+    const x = (day) => 46 + day * 45;
+    const y = (balance) => 170 - balance * 0.65;
+    const path = (choices) =>
+      M.trajectory(choices)
+        .map(
+          (point, index) =>
+            `${index ? "L" : "M"} ${x(point.day)} ${y(point.balance)}`,
+        )
+        .join(" ");
+    const changed = events.some(
+      (event) => state.choices[event.id] !== state.comparison[event.id],
+    );
+    const originalPoints = M.trajectory(state.choices);
+    const alternativePoints = M.trajectory(state.comparison);
+    const balanceAt = (points, day) =>
+      points.reduce(
+        (balance, point) => (point.day <= day ? point.balance : balance),
+        budget.flexible,
+      );
+    const dataRows = [0, 1, 4, 8, 12]
+      .map(
+        (day) =>
+          `<tr><th scope="row">${day === 0 ? "Start" : day === 12 ? "Vineri" : "Ziua " + day}</th><td>${format(balanceAt(originalPoints, day))}</td><td>${format(balanceAt(alternativePoints, day))}</td></tr>`,
+      )
+      .join("");
+    return `<div class="outcome-chart"><svg viewBox="0 0 620 214" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">Cum s-a schimbat bugetul flexibil</title><desc id="chart-description">Traseul inițial pornește de la 200 lei și ajunge la ${format(totals().flex)}. ${changed ? `Alternativa ajunge la ${format(totals(state.comparison).flex)}.` : ""} Linia punctată marchează reperul didactic de 50 lei.</desc>${[200, 100, 50, 0].map((amount) => `<line x1="46" y1="${y(amount)}" x2="586" y2="${y(amount)}" class="chart-grid${amount === 50 ? " chart-reference" : ""}"/><text x="34" y="${y(amount) + 4}" text-anchor="end" class="chart-axis">${amount}</text>`).join("")}<path d="${path(state.choices)}" class="chart-route"/>${changed ? `<path d="${path(state.comparison)}" class="chart-route chart-alternative"/>` : ""}${[0, 1, 4, 8, 12].map((day) => `<text x="${x(day)}" y="196" text-anchor="middle" class="chart-axis${day === 0 ? ' chart-start' : ''}">${day === 0 ? "Start" : day === 12 ? "Vineri" : "Ziua " + day}</text>`).join("")}</svg><div class="chart-legend"><span><i class="legend-original"></i>Traseul inițial</span>${changed ? '<span><i class="legend-alternative"></i>Alternativa ta</span>' : ""}<span><i class="legend-reference"></i>Reper: 50 lei</span></div><details class="chart-data"><summary>Vezi valorile pe zile</summary><table><caption>Bani flexibili după alegerea zilei respective</caption><thead><tr><th scope="col">Moment</th><th scope="col">Traseul inițial</th><th scope="col">Alternativa</th></tr></thead><tbody>${dataRows}</tbody></table></details></div>`;
   }
-  function historyCard(event){
-    const selected=choiceFor(event);
-    const disabled=state.alternate?'disabled':'';
-    return `<article class="history-card"><small>Ziua ${event.day}</small><h3 id="history-${event.id}">${event.title}</h3><p>${selected.label}<br><strong>${selected.cost?`−${selected.cost} lei`:'0 lei'}</strong></p><button class="change" type="button" id="change-${event.id}" aria-labelledby="change-${event.id} history-${event.id}" data-change="${event.id}" ${disabled}>Schimbă alegerea</button></article>`
+  function comparisonSummary() {
+    const original = totals();
+    const alternative = totals(state.comparison);
+    const difference = alternative.flex - original.flex;
+    const count = events.filter(
+      (event) => state.choices[event.id] !== state.comparison[event.id],
+    ).length;
+    return `<div class="compare-grid"><div class="route"><span>Traseul tău inițial</span><strong>${format(original.flex)}</strong><small>flexibili la final</small></div><div class="route alt"><span>${count ? "Traseul alternativ" : "Aceleași alegeri, deocamdată"}</span><strong>${format(alternative.flex)}</strong><small>${count ? `${difference > 0 ? "+" : ""}${format(difference)} față de original` : "Schimbă o opțiune mai jos"}</small></div></div><p class="comparison-note">${count ? `${count === 1 ? "O alegere schimbată" : count + " alegeri schimbate"}. Traseul inițial rămâne păstrat. Banii rămași arată o consecință, nu valoarea alegerilor tale.` : "Poți combina liber cele trei alternative. Observă atât banii rămași, cât și experiențele sau avantajele la care renunți."}</p>`;
   }
-  function renderFinal(){
-    const original=totals();
-    const concertOutcomes={buy:'Ai cumpărat biletul la concert în intervalul simulat.',nobuy:'Nu ai cumpărat biletul în cele 12 zile simulate și ai renunțat la concert în acest interval.'};
-    const reserve=original.flex>=50?'Atins':`Sub reper cu ${format(50-original.flex)}`;
-    const comparison=state.alternate?renderComparison(original):'';
-    scene.innerHTML=`<div class="final"><section class="final-head"><p class="scene-day">Ziua 12 · vineri</p><h2 id="scene-title" tabindex="-1">Ai ajuns până vineri</h2><p>${concertOutcomes[state.choices.concert]} Cei 70 de lei pentru drum și mâncare au rămas alocați separat.</p><div class="result-grid"><div><span>Bani rămași</span><strong>${format(original.cash)}</strong></div><div><span>Bani flexibili rămași</span><strong>${format(original.flex)}</strong></div><div><span>Reper propus</span><strong>50 lei</strong></div><div><span>Reperul de 50 lei</span><strong>${reserve}</strong></div><div><span>Cheltuit pe alegeri</span><strong>${format(original.spent)}</strong></div></div></section><section><p class="eyebrow">Schimbă o singură alegere</p><div class="history">${events.map(historyCard).join('')}</div></section>${comparison}<section class="summary-panel"><h3>Bugetul tău flexibil</h3><p>Din cei 200 lei flexibili de la început:</p><div class="balance-track" role="img" aria-label="${format(original.spent)} cheltuiți și ${format(original.flex)} rămași"><span class="balance-spent" style="width:${original.spent/2}%"></span><span class="balance-left" style="width:${original.flex/2}%"></span></div><div class="summary-legend"><span>Cheltuit: <b>${format(original.spent)}</b></span><span>Rămas: <b>${format(original.flex)}</b></span></div><button class="reset" type="button" id="download-summary">Descarcă rezumatul</button></section><section class="reflection"><label for="reflection">Ce regulă ai folosi data viitoare?</label><textarea id="reflection" maxlength="240" placeholder="De exemplu: verific ce rămâne înainte de o cheltuială care nu este urgentă.">${escapeHtml(state.reflection)}</textarea><p class="terms">Regula se salvează numai în acest browser. Nu introduce nume, numere de telefon sau alte date personale.</p><button type="button" class="save" id="save-reflection">Salvează regula</button><span class="save-status" id="save-status" role="status"></span><p><button type="button" class="reset" id="finish-reset">Încheie și șterge pentru următorul elev</button></p></section></div>`;
+  function insights() {
+    const total = totals();
+    const beforeSurprise = totals({
+      concert: state.choices.concert,
+      subscription: state.choices.subscription,
+    }).flex;
+    return `<div class="insight-grid"><article class="insight-card"><span class="insight-number">01</span><h3>Spațiul de manevră</h3><p>Ai încheiat cu <strong>${format(total.flex)} flexibili</strong>, ${total.flex >= 50 ? `${format(total.flex - 50)} peste` : `${format(50 - total.flex)} sub`} reperul didactic. Ce ai câștigat în schimbul banilor cheltuiți?</p></article><article class="insight-card"><span class="insight-number">02</span><h3>Mic, dar repetat</h3><p><strong>39 lei × 12 luni = 468 lei.</strong> În această rundă ${state.choices.subscription === "keep" ? "ai plătit o singură lună" : "ai oprit abonamentul"}. Frecvența schimbă costul total.</p></article><article class="insight-card"><span class="insight-number">03</span><h3>Când planul se schimbă</h3><p>În ziua 8 aveai <strong>${format(beforeSurprise)} flexibili</strong> înaintea problemei cu încărcătorul. Alegerile anterioare au stabilit opțiunile de atunci.</p></article></div>`;
   }
-  function renderComparison(original){
-    const event=events.find(item=>item.id===state.alternate.eventId);
-    const originalChoice=event.choices.find(item=>item.id===state.alternate.from);
-    const alternativeChoice=event.choices.find(item=>item.id===state.alternate.to);
-    const changed={...state.choices,[event.id]:alternativeChoice.id};
-    const alternative=totals(changed);
-    const delta=alternative.flex-original.flex;
-    return `<section class="compare" data-active="true" aria-labelledby="compare-title"><p class="scene-day">Comparație</p><h3 id="compare-title" tabindex="-1">O alegere, două trasee</h3><p>Ai schimbat „${originalChoice.label}” în „${alternativeChoice.label}”. Celelalte alegeri au rămas identice.</p><div class="compare-grid"><div class="route"><span>Traseul inițial</span><strong>${format(original.flex)}</strong><p><b>Beneficiu:</b> ${originalChoice.benefit}</p><p><b>Sacrificiu:</b> ${originalChoice.sacrifice}</p></div><div class="route alt"><span>Traseul schimbat</span><strong>${format(alternative.flex)}</strong><p>${delta>0?'+':''}${format(delta)} față de traseul inițial</p><p><b>Beneficiu:</b> ${alternativeChoice.benefit}</p><p><b>Sacrificiu:</b> ${alternativeChoice.sacrifice}</p></div></div></section>`
+  function renderFinal() {
+    const total = totals();
+    scene.innerHTML = `<div class="final"><section class="final-head"><div class="final-heading"><p class="scene-day">Ziua 12 · vineri · traseu încheiat</p><h2 id="scene-title" tabindex="-1">Ai ajuns până vineri.</h2><p>Trei decizii. Consecințe diferite. Acum poți vedea povestea banilor tăi și explora ce s-ar fi întâmplat altfel.</p><span class="result-badge">${icon("check")} 3 din 3 alegeri explorate</span></div><div class="final-balance"><span>FLEXIBILI LA FINAL</span><strong>${new Intl.NumberFormat("ro-RO").format(total.flex)}<small>lei</small></strong><p>din cei 200 lei de la început</p></div><div class="result-grid"><div><span>Cheltuit pe alegeri</span><strong>${format(total.spent)}</strong></div><div><span>Alocați pentru necesități</span><strong>70 lei</strong></div><div><span>În portofel la final</span><strong>${format(total.cash)}</strong></div></div></section><section class="insights-section" aria-labelledby="insights-title"><p class="eyebrow">Dincolo de cifre</p><h3 id="insights-title" class="section-title">Ce îți spune traseul tău?</h3>${insights()}</section><section class="compare" data-active="true" aria-labelledby="compare-title"><div class="section-heading"><div><p class="eyebrow">Laboratorul de alternative</p><h3 id="compare-title" tabindex="-1">Și dacă alegeai altfel?</h3></div><button class="reset" type="button" id="reset-comparison">Revino la alegerile inițiale</button></div><div id="comparison-summary" aria-live="polite" aria-atomic="true">${comparisonSummary()}</div><div class="history">${events.map(historyCard).join("")}</div><div id="comparison-chart">${chart()}</div></section><section class="summary-panel"><div><p class="eyebrow">Bonul tău de final</p><h3>Ia ideile bune cu tine.</h3><p>Descarcă alegerile și calculele. Exportul anonim nu include regula personală.</p></div><button class="continue" type="button" id="download-summary">Descarcă rezumatul ${icon("arrow")}</button></section><section class="reflection"><p class="eyebrow">Un pas pentru data viitoare</p><label for="reflection">Ce regulă ai lua în viața reală?</label><textarea id="reflection" maxlength="240" placeholder="De exemplu: înainte de un abonament, verific cât costă într-un an." aria-describedby="reflection-privacy">${escapeHtml(state.reflection)}</textarea><div class="reflection-meta"><p class="terms" id="reflection-privacy">Rămâne doar în acest browser. Evită numele sau alte date personale.</p><span id="reflection-count" class="reflection-count">${state.reflection.length}/240</span></div><button type="button" class="save" id="save-reflection">Salvează regula</button><span class="save-status" id="save-status" role="status"></span><div class="session-finish"><p>Dispozitiv folosit la clasă?</p><button type="button" class="reset" id="finish-reset">Încheie și șterge sesiunea</button></div></section></div>`;
   }
-  function escapeHtml(text){return String(text).replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]))}
-  function render(moveFocus=false){
-    document.getElementById('home-open').hidden=!state.started;
-    resetButton.hidden=!state.started;
-    document.getElementById('start').textContent=state.started?'Continuă simularea':'Începe cele 12 zile';
-    document.getElementById('skip-content').href=state.started?'#joc':'#acasa';
-    intro.dataset.hidden=String(state.started);
-    game.dataset.active=String(state.started);
-    if(!state.started)return;
+  function render(move = false) {
+    const active = view === "game" && state.started;
+    $("home-open").hidden = !active;
+    resetButton.hidden = !state.started;
+    $("start").innerHTML =
+      `${state.started ? "Continuă aventura" : "Începe aventura"} ${icon("arrow")}`;
+    $("start").setAttribute(
+      "aria-label",
+      state.started ? "Continuă simularea salvată" : "Începe cele 12 zile",
+    );
+    $("skip-content").href = active ? "#joc" : "#acasa";
+    intro.dataset.hidden = String(active);
+    game.dataset.active = String(active);
+    document.body.dataset.view = active ? "game" : "home";
+    showStorageStatus();
+    if (!active) return;
     updateChrome();
-    if(state.stage<events.length){
-      if(state.feedback)renderFeedback(events[state.stage]);else renderEvent(events[state.stage]);
-    }else renderFinal();
-    if(moveFocus)document.getElementById('scene-title').focus();
+    if (state.stage < events.length) {
+      if (state.feedback) renderFeedback(events[state.stage]);
+      else renderEvent(events[state.stage]);
+    } else renderFinal();
+    if (move) moveFocus("scene-title");
   }
-  function start(){
-    if(!state.started)state=initialState(true);
+  function start() {
+    if (!state.started) state = M.initialState(true);
+    view = "game";
     save();
-    history.replaceState(null,'','#joc');
+    history.replaceState(null, "", "#joc");
     render(true);
   }
-  function choose(eventId,choiceId){
-    const event=events[state.stage];
-    if(state.feedback||!event||event.id!==eventId||!event.choices.some(choice=>choice.id===choiceId))return;
-    const before=totals().flex;
-    state.choices[eventId]=choiceId;
-    state.feedback={eventId,choiceId,before};
-    save();render(true);
+  function showHome(target = "#acasa") {
+    view = "home";
+    history.replaceState(null, "", target);
+    render();
+    const targetId = target === "#laborator" ? "lab-title" : "intro-title";
+    moveFocus(targetId);
+    if (target === "#laborator")
+      $("laborator")?.scrollIntoView({ block: "start" });
   }
-  function continueChoice(){
-    if(!state.feedback||state.feedback.eventId!==events[state.stage]?.id)return;
-    state.feedback=null;state.stage+=1;save();render(true);
+  function clearSession() {
+    try {
+      localStorage.removeItem(STORAGE);
+      localStorage.removeItem(LEGACY_STORAGE);
+      storageWarning = "";
+    } catch {
+      storageWarning =
+        "Sesiunea de pe pagină a fost încheiată, dar browserul a blocat ștergerea salvării. Șterge datele acestui site înainte de următorul elev.";
+    }
+    state = M.initialState();
+    showHome();
   }
-  function openChange(eventId){
-    if(state.alternate)return;
-    const event=events.find(item=>item.id===eventId);const from=state.choices[eventId];
-    const options=event.choices.filter(choice=>choice.id!==from);
-    scene.querySelectorAll('[data-change]').forEach(button=>button.disabled=true);
-    const card=scene.querySelector(`[data-change="${eventId}"]`).closest('.history-card');
-    const picker=document.createElement('div');
-    picker.className='choices alternative-picker';
-    picker.innerHTML=options.map(choice=>`<button type="button" class="choice" data-alternative="${choice.id}"><span>${choice.label}</span><span>${choice.note}</span></button>`).join('')+'<button type="button" class="cancel" id="cancel-alternative">Anulează schimbarea</button>';
-    card.appendChild(picker);
-    picker.querySelector('button').focus();
+  function downloadSummary() {
+    const url = URL.createObjectURL(
+      new Blob([M.summary(state)], { type: "text/plain;charset=utf-8" }),
+    );
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "pana-vineri-rezumat.txt";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  function cancelAlternative(){
-    const picker=scene.querySelector('.alternative-picker');
-    if(!picker)return;
-    const trigger=picker.closest('.history-card').querySelector('[data-change]');
-    picker.remove();
-    scene.querySelectorAll('[data-change]').forEach(button=>button.disabled=false);
-    trigger.focus();
-  }
-  function applyAlternative(choiceId){
-    const picker=scene.querySelector('.alternative-picker');
-    const eventId=picker?.closest('.history-card').querySelector('[data-change]').dataset.change;
-    if(state.alternate||!eventId)return;
-    state.alternate={eventId,from:state.choices[eventId],to:choiceId};
+  function updateComparison(eventId, optionId) {
+    state = M.changeComparison(state, eventId, optionId);
     save();
-    picker.remove();
-    scene.querySelector('.summary-panel').insertAdjacentHTML('beforebegin',renderComparison(totals()));
-    document.getElementById('compare-title').focus();
+    // Keep the pressed control in place so keyboard focus is never lost.
+    scene.querySelectorAll("[data-comparison]").forEach((button) => {
+      const active =
+        state.comparison[button.dataset.comparison] === button.dataset.option;
+      button.classList.toggle("is-selected", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    $("comparison-summary").innerHTML = comparisonSummary();
+    $("comparison-chart").innerHTML = chart();
   }
-  document.getElementById('start').addEventListener('click',start);
-  document.getElementById('guide-open').addEventListener('click',()=>document.getElementById('guide-dialog').showModal());
-  document.getElementById('home-open').addEventListener('click',()=>{
-    intro.dataset.hidden='false';game.dataset.active='false';document.getElementById('home-open').hidden=true;
-    document.getElementById('skip-content').href='#acasa';history.replaceState(null,'','#acasa');document.getElementById('intro-title').focus();
-  });
-  function downloadSummary(){
-    const t=totals();const lines=['PÂNĂ VINERI — Rezumatul simulării','Buget inițial: 270 lei','Necesități protejate: 70 lei','Cheltuit: '+format(t.spent),'Flexibili rămași: '+format(t.flex),'','Alegeri:'];
-    for(const ev of events)lines.push('Ziua '+ev.day+': '+choiceFor(ev).label+' ('+format(choiceFor(ev).cost)+')');
-    if(state.alternate){const alternative=totals({...state.choices,[state.alternate.eventId]:state.alternate.to});lines.push('','Traseu alternativ: '+format(alternative.flex)+' flexibili');}
-    lines.push('','Rezultate dintr-un scenariu fictiv.');
-    const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='pana-vineri-rezumat.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  }
-  document.getElementById('brand-link').addEventListener('click',event=>{
+
+  $("start").addEventListener("click", start);
+  $("guide-open").addEventListener("click", () =>
+    $("guide-dialog").showModal(),
+  );
+  $("home-open").addEventListener("click", () => showHome());
+  $("brand-link").addEventListener("click", (event) => {
     event.preventDefault();
-    document.getElementById(game.dataset.active==='true'?'game-title':'intro-title').focus();
+    showHome();
   });
-  resetButton.addEventListener('click',()=>{dialog.returnValue='';dialog.showModal()});
-  dialog.addEventListener('close',()=>{
-    if(dialog.returnValue==='confirm'){
-      try{localStorage.removeItem(STORAGE)}catch{}
-      state=initialState();
-      history.replaceState(null,'','#acasa');
-      render();
-      document.getElementById('intro-title').focus();
-    }else resetButton.focus();
+  $("simulator-nav")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    showHome();
   });
-  finishDialog.addEventListener('close',()=>{
-    if(finishDialog.returnValue==='confirm'){
-      try{localStorage.removeItem(STORAGE)}catch{}
-      state=initialState();history.replaceState(null,'','#acasa');render();document.getElementById('intro-title').focus();
+  $("lab-nav")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    showHome("#laborator");
+  });
+  resetButton.addEventListener("click", () => {
+    resetDialog.returnValue = "";
+    resetDialog.showModal();
+  });
+  resetDialog.addEventListener("close", () => {
+    if (resetDialog.returnValue === "confirm") clearSession();
+    else resetButton.focus();
+  });
+  finishDialog.addEventListener("close", () => {
+    if (finishDialog.returnValue === "confirm") clearSession();
+  });
+  scene.addEventListener("input", (event) => {
+    if (event.target.id !== "reflection") return;
+    state.reflection = event.target.value.slice(0, 240);
+    $("reflection-count").textContent = `${state.reflection.length}/240`;
+    $("save-status").textContent = save()
+      ? "Salvat automat pe acest dispozitiv."
+      : "Regula este disponibilă doar până închizi pagina.";
+  });
+  scene.addEventListener("click", (event) => {
+    const choice = event.target.closest("[data-choice]");
+    if (choice) {
+      state = M.selectChoice(
+        state,
+        choice.dataset.event,
+        choice.dataset.choice,
+      );
+      save();
+      updatePreview();
+      return;
+    }
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.id === "confirm-choice") {
+      const next = M.confirmChoice(state);
+      if (next !== state) {
+        state = next;
+        save();
+        render(true);
+      }
+    }
+    if (button.id === "continue-choice") {
+      const next = M.advance(state);
+      if (next !== state) {
+        state = next;
+        save();
+        render(true);
+      }
+    }
+    if (button.dataset.comparison)
+      updateComparison(button.dataset.comparison, button.dataset.option);
+    if (button.id === "reset-comparison") {
+      state.comparison = { ...state.choices };
+      updateComparison(events[0].id, state.choices[events[0].id]);
+    }
+    if (button.id === "save-reflection") {
+      state.reflection = $("reflection").value.trim().slice(0, 240);
+      $("reflection").value = state.reflection;
+      $("reflection-count").textContent = `${state.reflection.length}/240`;
+      $("save-status").textContent = save()
+        ? "Regula a fost salvată pe acest dispozitiv."
+        : "Browserul nu permite salvarea regulii. Copiază textul înainte să închizi pagina.";
+    }
+    if (button.id === "download-summary") downloadSummary();
+    if (button.id === "finish-reset") {
+      finishDialog.returnValue = "";
+      finishDialog.showModal();
     }
   });
-  scene.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&event.target.closest('.alternative-picker'))cancelAlternative();
-  });
-  scene.addEventListener('click',event=>{
-    const choice=event.target.closest('[data-event]');if(choice)choose(choice.dataset.event,choice.dataset.choice);
-    if(event.target.id==='continue-choice')continueChoice();
-    const change=event.target.closest('[data-change]');if(change)openChange(change.dataset.change);
-    const alternative=event.target.closest('[data-alternative]');if(alternative)applyAlternative(alternative.dataset.alternative);
-    if(event.target.id==='cancel-alternative')cancelAlternative();
-    if(event.target.id==='save-reflection'){
-      state.reflection=document.getElementById('reflection').value.trim();
-      document.getElementById('save-status').textContent=save()?'Regula a fost salvată pe acest dispozitiv.':'Browserul nu permite salvarea regulii pe acest dispozitiv.';
-    }
-    if(event.target.id==='download-summary')downloadSummary();
-    if(event.target.id==='finish-reset'){finishDialog.returnValue='';finishDialog.showModal();}
-  });
-  if(state.started)history.replaceState(null,'','#joc');
+  if (view === "game") history.replaceState(null, "", "#joc");
   render();
 })();
